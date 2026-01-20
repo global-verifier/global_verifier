@@ -272,6 +272,56 @@ class BaseExpBackend:
     def _has_conflict(self, e1, e2) -> bool:
         return BaseEnvAdaptor.has_conflict(e1, e2)
 
+    def _is_new_st1_conflict(self, new_exp, existing_exps: list) -> bool:
+        """
+        Check if a new experience's st1 is unseen for the same (st, action).
+        This is a conflict in stochastic environments.
+        """
+        return BaseEnvAdaptor.is_new_st1_for_same_st_action(new_exp, existing_exps)
+
+    def detect_new_st1_conflicts(self) -> list:
+        """
+        Detect experiences WITHOUT probability that conflict with known MDP distributions.
+        
+        A conflict is detected when:
+        1. The experience has NO probability (raw observation)
+        2. There exist experiences WITH probability for the same (st, action)
+        3. The experience's st1 is NOT in the known st1 outcomes
+        
+        This allows:
+        - Experiences WITH probability to coexist (they are valid MDP results)
+        - New observations that match known distributions to pass
+        - New observations with unseen st1 to trigger re-MDP
+        
+        Returns:
+            List of experience IDs that have unseen st1 (conflicts)
+        """
+        log_flush(self.logIO, f"Detecting new st1 conflicts (stochastic, probability-aware)")
+        conflict_exp_ids = []
+        
+        for exp_id, exp in self.exp_store.items():
+            # Only check experiences WITHOUT probability
+            if exp.get('probability') is not None:
+                continue
+            
+            st, action, st1 = exp['st'], exp['action'], exp['st1']
+            
+            # Find all experiences WITH probability for the same (st, action)
+            known_st1s = []
+            for other_exp in self.exp_store.values():
+                if (other_exp.get('probability') is not None and 
+                    other_exp['st'] == st and 
+                    other_exp['action'] == action):
+                    known_st1s.append(other_exp['st1'])
+            
+            # If there are known MDP results, but current st1 is not among them → conflict
+            if known_st1s and st1 not in known_st1s:
+                log_flush(self.logIO, f"Conflict detected: {exp_id} has st1 not in known MDP distribution")
+                conflict_exp_ids.append(exp_id)
+        
+        log_flush(self.logIO, f"Detected {len(conflict_exp_ids)} experiences with unseen st1")
+        return conflict_exp_ids
+
     def resolve_experience_conflict(self, **kwargs):
         """
         Resolve the conflict between two experiences.

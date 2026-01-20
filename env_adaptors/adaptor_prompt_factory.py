@@ -368,6 +368,41 @@ If you want to click, response follow the format: "click[name of the clickable]"
     return user_prompt
 
 
+# -- FrozenLake Helper Functions --
+def _filter_experiences_by_highest_probability(experiences: list) -> list:
+    """
+    Filter experiences: for the same action with different st1, keep only the one with highest probability.
+    
+    Args:
+        experiences: List of experience dicts, each may have 'action', 'st1', 'probability'
+        
+    Returns:
+        Filtered list where each action only has the highest-probability st1
+    """
+    if not experiences:
+        return []
+    
+    # Group by action
+    action_to_exps = {}
+    for exp in experiences:
+        action = exp.get('action')
+        if action not in action_to_exps:
+            action_to_exps[action] = []
+        action_to_exps[action].append(exp)
+    
+    # For each action, keep only the highest probability experience
+    filtered = []
+    for action, exps in action_to_exps.items():
+        if len(exps) == 1:
+            filtered.append(exps[0])
+        else:
+            # Multiple st1 for same action - keep highest probability
+            best_exp = max(exps, key=lambda e: e.get('probability', 0) or 0)
+            filtered.append(best_exp)
+    
+    return filtered
+
+
 # -- FrozenLake User Prompt --
 def build_frozenlake_user_prompt(
     *,
@@ -382,6 +417,9 @@ def build_frozenlake_user_prompt(
     """Build FrozenLake user prompt content (without model-specific wrappers)."""
     if retrieved_experiences is None:
         retrieved_experiences = []
+    
+    # Filter: for same action with different st1, keep only highest probability
+    retrieved_experiences = _filter_experiences_by_highest_probability(retrieved_experiences)
 
     cur_pos = state["cur_pos"]
     tile_type = state["tile_type"]
@@ -475,9 +513,9 @@ You have been at this position before. Here are {len(retrieved_experiences)} pre
   Result Position: {next_pos}
   Result Tile: {next_tile}{tile_warning}
 """
-            if probability is not None:
-                user_prompt += f"""  Probability: {probability:.2f}
-"""
+#             if probability is not None:
+#                 user_prompt += f"""  Probability: {probability:.2f}
+# """
             if max_score is not None and max_score > 0:
                 user_prompt += f"""  Max score achievable from this path: {max_score}
 """

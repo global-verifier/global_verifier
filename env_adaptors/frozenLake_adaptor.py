@@ -10,21 +10,24 @@ import re
 from .adaptor_prompt_factory import build_frozenlake_user_prompt, FROZENLAKE_SYSTEM_PROMPT
 
 class FrozenLakeAdaptor(BaseEnvAdaptor):
-    def __init__(self, env_name, model_name, desc=None, goal_rewards=None):
+    def __init__(self, env_name, model_name, desc=None, goal_rewards=None, success_rate=None):
         super().__init__(env_name, model_name)
         seed = frozenlake_config.get('random_seed')
         if seed is not None:
             random.seed(seed)
         desc_to_use = desc if desc is not None else frozenlake_config.get('desc')
+        # Use provided success_rate or fall back to config default
+        sr_to_use = success_rate if success_rate is not None else frozenlake_config['success_rate']
         self.env = gym.make(
             frozenlake_config['id'],
             desc=desc_to_use,
             map_name=frozenlake_config['map_name'],
             is_slippery=frozenlake_config['is_slippery'],
-            success_rate=frozenlake_config['success_rate'],
+            success_rate=sr_to_use,
             reward_schedule=frozenlake_config['reward_schedule'],
             max_episode_steps=frozenlake_config['max_episode_steps']
         )
+        self.success_rate = sr_to_use  # Store for reference
         self.reproduce_method = "action_path"
 
         # change for every exploration
@@ -157,6 +160,32 @@ Init new environment:
     def get_cur_pos(self):
         flat_pos = int(self.env.unwrapped.s)
         return [flat_pos // self.env.unwrapped.ncol, flat_pos % self.env.unwrapped.ncol]
+
+    def set_state_directly(self, state):
+        """
+        Directly set the environment state by modifying env.unwrapped.s.
+        Args:
+            state: dict with 'cur_pos' as [row, col]
+        """
+        cur_pos = state['cur_pos']
+        flat_pos = cur_pos[0] * self.env.unwrapped.ncol + cur_pos[1]
+        self.env.unwrapped.s = flat_pos
+        
+        # Update terminated and reward based on tile type
+        map_data = self._get_map()
+        tile = map_data[cur_pos[0]][cur_pos[1]]
+        if tile == 'G':
+            self.terminated = True
+            self.reward = self.goal_rewards.get(tuple(cur_pos), 1.0)
+        elif tile == 'H':
+            self.terminated = True
+            self.reward = 0
+        else:
+            self.terminated = False
+            self.reward = None
+        
+        # Update internal state tracking
+        self.st1 = self.get_state()
 
     def get_available_actions(self):
         return [0, 1, 2, 3]

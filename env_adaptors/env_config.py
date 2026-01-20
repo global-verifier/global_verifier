@@ -19,8 +19,8 @@ frozenlake_config = {
     # "desc": ["SFFH","HHFH","FFFF","HHHG"],  # env 2
     "random_seed": 0,
     "map_name": "4x4",
-    "is_slippery": False,
-    "success_rate": 1,
+    "is_slippery": True,
+    "success_rate": 0.9,
     "reward_schedule": (1, 0, 0),
     "max_episode_steps": None, 
 }

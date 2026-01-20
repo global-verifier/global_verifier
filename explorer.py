@@ -31,6 +31,8 @@ class Explorer:
         session=None,
         use_api=False,
         use_global_verifier=False,
+        alpha: int = None,
+        success_rate: float = None,
         ):
         # Add plug in
         self.explorer_model = load_explorer_model(model_name or explorer_settings["model_name"], use_api=use_api)
@@ -56,6 +58,8 @@ class Explorer:
             correct_index=correct_index,
             session=session,
             use_global_verifier=use_global_verifier,
+            alpha=alpha,
+            success_rate=success_rate,
         )
 
     def init_after_model(
@@ -79,11 +83,14 @@ class Explorer:
         correct_index=None,
         session=None,
         use_global_verifier=False,
+        alpha=None,
+        success_rate=None,
     ):
         """
         Finish initialization steps that do not require reloading the explorer_model.
         Separated for reuse when re-running init logic while keeping the same model.
         """
+        self.success_rate = success_rate
         # Update hyperparameters (prefer provided args, else config defaults or existing values)
         self.model_name = model_name or getattr(self, "model_name", None) or explorer_settings["model_name"]
         if env_name not in ["frozenlake", "mountaincar", "webshop"]:
@@ -151,6 +158,8 @@ class Explorer:
         if "frozenlake" in self.env_name:
             adaptor_kwargs["desc"] = desc
             adaptor_kwargs["goal_rewards"] = goal_rewards
+            if self.success_rate is not None:
+                adaptor_kwargs["success_rate"] = self.success_rate
         if "mountaincar" in self.env_name:
             adaptor_kwargs["force"] = force
         if "webshop" in self.env_name:
@@ -185,7 +194,7 @@ class Explorer:
         self.used_exp_ids = set()
         self.in_process = False
         self.conflict_soultion = explorer_settings["conflict_soultion"]
-        self.alpha = explorer_settings["alpha"]
+        self.alpha = alpha if alpha is not None else explorer_settings["alpha"]
 
     def process_memory_env(self, memory_env: str):
         if memory_env not in ["vanilla", "generative", "memorybank", "voyager"]:
@@ -390,16 +399,38 @@ class Explorer:
             return False
         return True
 
-    def _mdp_collect_st1_distribution(self, action_path, action):
+    def _mdp_reproduce_st_directly(self, st, exp_id):
+        """
+        Directly set the state without using action_path.
+        This is faster for environments that support direct state setting (e.g., FrozenLake).
+        Returns True if successful, False otherwise.
+        """
+        if not hasattr(self.adaptor, 'set_state_directly'):
+            log_flush(self.logIO, f"[MDP] Adaptor does not support set_state_directly for {exp_id}")
+            return False
+        
+        self.adaptor.initialize_env()
+        try:
+            self.adaptor.set_state_directly(st)
+        except Exception as e:
+            log_flush(self.logIO, f"[MDP] Failed to set state directly for {exp_id}: {e}")
+            return False
+        
+        if not self.adaptor.is_same_state(self.adaptor.get_state(), st):
+            log_flush(self.logIO, f"[MDP] State mismatch after direct set for {exp_id}, skipping")
+            return False
+        return True
+
+    def _mdp_collect_st1_distribution(self, st, action):
         """
         Run action alpha times to collect st1 distribution.
+        Uses set_state_directly to set st, then executes action.
         Returns dict: state_str -> (st1, count)
         """
         st1_counts = {}
         for _ in range(self.alpha):
             self.adaptor.initialize_env()
-            for a in action_path:
-                self.adaptor.step(a)
+            self.adaptor.set_state_directly(st)
             self.adaptor.step(action)
             st1 = self.adaptor.get_state()
             st1_key = self.adaptor.get_state_str(st1) if hasattr(self.adaptor, 'get_state_str') else str(st1)
@@ -428,22 +459,45 @@ class Explorer:
             log_flush(self.logIO, f"[MDP] Stored new exp with probability {probability:.2f}")
 
     def resolve_all_exp_conflict_mdp(self):
-        """Resolve the conflict pairs using MDP distribution estimation."""
+        """Resolve the conflict pairs using MDP distribution estimation.
+        
+        Two types of conflicts are detected:
+        1. Conflicts between experiences WITHOUT probability (first-time MDP trigger)
+        2. Conflicts between experiences WITHOUT probability and known MDP distributions
+           (new st1 discovered, need to re-run MDP)
+        """
         log_flush(self.logIO, f"---------------- Resolve Experience Conflict ----------------")
+        
+        # Type 1: Conflicts between experiences without probability
         conflict_pair_ids = self._detect_experience_conflict()
-        conflict_exp_ids = self.exp_backend.get_all_expIds_from_conflict_st(conflict_pair_ids)
-        print(f"Conflict exp len: {len(conflict_exp_ids)}, ids: {conflict_exp_ids}")
-        log_flush(self.logIO, f"Conflict exp len: {len(conflict_exp_ids)}, ids: {conflict_exp_ids}")
-        to_get_distributions = self.exp_backend.get_unique_st_action_pairs(conflict_exp_ids)
+        conflict_exp_ids_type1 = self.exp_backend.get_all_expIds_from_conflict_st(conflict_pair_ids)
+        log_flush(self.logIO, f"Type 1 (no-prob vs no-prob) conflicts: {len(conflict_exp_ids_type1)}")
+        
+        # Type 2: Experiences without probability that have unseen st1 vs known MDP distribution
+        conflict_exp_ids_type2 = self.exp_backend.detect_new_st1_conflicts()
+        log_flush(self.logIO, f"Type 2 (no-prob vs has-prob, new st1) conflicts: {len(conflict_exp_ids_type2)}")
+        
+        # Merge both types (use set to avoid duplicates)
+        all_conflict_exp_ids = list(set(conflict_exp_ids_type1) | set(conflict_exp_ids_type2))
+        print(f"Conflict exp len: {len(all_conflict_exp_ids)}, ids: {all_conflict_exp_ids}")
+        log_flush(self.logIO, f"Total conflict exp len: {len(all_conflict_exp_ids)}, ids: {all_conflict_exp_ids}")
+        
+        if not all_conflict_exp_ids:
+            log_flush(self.logIO, f"No conflicts to resolve")
+            log_flush(self.logIO, f"---------------- Finished Resolve Experience Conflict ----------------")
+            return
+        
+        to_get_distributions = self.exp_backend.get_unique_st_action_pairs(all_conflict_exp_ids)
 
         for (st, action, exp_id, action_path) in to_get_distributions:
-            if not self._mdp_reproduce_st(action_path, st, exp_id):
+            # Use direct state setting instead of action_path replay
+            if not self._mdp_reproduce_st_directly(st, exp_id):
                 continue
-            st1_counts = self._mdp_collect_st1_distribution(action_path, action)
+            st1_counts = self._mdp_collect_st1_distribution(st, action)
             self._mdp_store_experiences_with_probability(st, action, action_path, exp_id, st1_counts)
         
-        # Deprecate all original conflict experiences
-        for exp_id in conflict_exp_ids:
+        # Deprecate all original conflict experiences (only those without probability)
+        for exp_id in all_conflict_exp_ids:
             self.exp_backend._deprecate_experience(exp_id)
         log_flush(self.logIO, f"---------------- Finished Resolve Experience Conflict ----------------")
 

@@ -8,11 +8,12 @@ from matplotlib.colors import LinearSegmentedColormap
 plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
 
-# 实验配置 (从低到高: 0.6 -> 0.95)
-success_rates = [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
+# 实验配置 (transition probability 从低到高: 0.6 -> 0.95)
+# Slipperiness = 1 - transition_prob (显示时用 slipperiness)
+transition_probs = [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
 alphas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 35, 40, 45, 50]
 
-# 预计算的实验数据 (success_rate -> alpha -> performance %)
+# 预计算的实验数据 (transition_prob -> alpha -> performance %)
 results = {
     0.6: {
         1: 3.33, 2: 0.00, 3: 1.67, 4: 5.00, 5: 1.67, 6: 0.00,
@@ -71,8 +72,8 @@ verts = []
 zs = []
 cs = []
 
-for idx, sr in enumerate(success_rates):
-    rates = [results[sr][alpha] for alpha in alphas]
+for idx, tp in enumerate(transition_probs):
+    rates = [results[tp][alpha] for alpha in alphas]
     
     # 使用样条插值使曲线更平滑
     from scipy.interpolate import make_interp_spline
@@ -94,9 +95,9 @@ poly = PolyCollection(verts, facecolors=cs, edgecolors='white', linewidths=1.5, 
 ax.add_collection3d(poly, zs=zs, zdir='y')
 
 # 再绘制线条轮廓，并收集 best alpha 信息
-best_alphas = []  # 存储每个 SR 的最佳 alpha
-for idx, sr in enumerate(success_rates):
-    rates = [results[sr][alpha] for alpha in alphas]
+best_alphas = []  # 存储每个 slipperiness 的最佳 alpha
+for idx, tp in enumerate(transition_probs):
+    rates = [results[tp][alpha] for alpha in alphas]
     
     try:
         spl = make_interp_spline(alphas, rates, k=3)
@@ -120,16 +121,16 @@ for idx, (best_alpha, best_rate, _) in enumerate(best_alphas):
 
 # 设置坐标轴
 ax.set_xlim(min(alphas), max(alphas))
-ax.set_ylim(-0.5, len(success_rates) - 0.5)
+ax.set_ylim(-0.5, len(transition_probs) - 0.5)
 ax.set_zlim(0, 60)
 
 ax.set_xlabel('Alpha', fontsize=12, labelpad=10)
-ax.set_ylabel('Success Rate', fontsize=12, labelpad=10)
+ax.set_ylabel('Slipperiness', fontsize=12, labelpad=10)
 ax.set_zlabel('Performance (%)', fontsize=12, labelpad=10)
 
-# 设置 y 轴刻度
-ax.set_yticks(range(len(success_rates)))
-ax.set_yticklabels([f'SR={sr}' for sr in success_rates], fontsize=9)
+# 设置 y 轴刻度 (显示 slipperiness = 1 - transition_prob)
+ax.set_yticks(range(len(transition_probs)))
+ax.set_yticklabels(transition_probs, fontsize=8)
 
 # ax.set_title('FrozenLake Performance: Alpha vs Success Rate\n(3D Ridge Plot - 144 experiments)', 
 #              fontsize=14, fontweight='bold', pad=20)
@@ -137,10 +138,10 @@ ax.set_yticklabels([f'SR={sr}' for sr in success_rates], fontsize=9)
 # 调整视角
 ax.view_init(elev=25, azim=-60)
 
-# 添加图例
+# 添加图例 (显示 slipperiness = 1 - transition_prob)
 from matplotlib.patches import Patch
-legend_elements = [Patch(facecolor=colors[i], edgecolor='white', alpha=0.7, label=f'SR={sr}') 
-                   for i, sr in enumerate(success_rates)]
+legend_elements = [Patch(facecolor=colors[i], edgecolor='white', alpha=0.7, label=f'Slipperiness={1-tp:.2f}') 
+                   for i, tp in enumerate(transition_probs)]
 ax.legend(handles=legend_elements, loc='upper right', fontsize=9)
 
 plt.tight_layout()
@@ -182,8 +183,8 @@ fig2, ax2 = plt.subplots(figsize=(14, 10))
 # 创建2D岭线图（Joy Plot风格）
 offset = 8  # 每条线的垂直偏移
 
-for idx, sr in enumerate(reversed(success_rates)):
-    rates = [results[sr][alpha] for alpha in alphas]
+for idx, tp in enumerate(reversed(transition_probs)):
+    rates = [results[tp][alpha] for alpha in alphas]
     
     try:
         spl = make_interp_spline(alphas, rates, k=3)
@@ -197,18 +198,18 @@ for idx, sr in enumerate(reversed(success_rates)):
     baseline = idx * offset
     
     # 填充
-    color_idx = len(success_rates) - 1 - idx
+    color_idx = len(transition_probs) - 1 - idx
     ax2.fill_between(x_smooth, baseline, y_offset, alpha=0.7, color=colors[color_idx], edgecolor='white', linewidth=1)
     ax2.plot(x_smooth, y_offset, color=colors[color_idx], linewidth=2)
     
-    # 添加标签
-    ax2.text(max(alphas) + 2, baseline + 3, f'SR={sr}', fontsize=10, va='center', fontweight='bold', color=colors[color_idx])
+    # 添加标签 (显示 slipperiness = 1 - transition_prob)
+    ax2.text(max(alphas) + 2, baseline + 3, f'Slipperiness={1-tp:.2f}', fontsize=9, va='center', fontweight='bold', color=colors[color_idx])
 
-ax2.set_xlim(min(alphas) - 2, max(alphas) + 10)
-ax2.set_ylim(-2, len(success_rates) * offset + 55)
+ax2.set_xlim(min(alphas) - 2, max(alphas) + 18)
+ax2.set_ylim(-2, len(transition_probs) * offset + 55)
 ax2.set_xlabel('Alpha', fontsize=13)
 ax2.set_ylabel('Performance (%) + Offset', fontsize=13)
-ax2.set_title('FrozenLake Performance Ridge Plot\n(144 experiments across 8 Success Rates)', fontsize=14, fontweight='bold')
+ax2.set_title('FrozenLake Performance Ridge Plot\n(144 experiments across 8 Slipperiness levels)', fontsize=14, fontweight='bold')
 
 # 隐藏 y 轴刻度
 ax2.set_yticks([])

@@ -173,7 +173,8 @@ for best_alpha, best_rate, idx in best_alphas:
               markeredgewidth=2, transform=ax2d.transAxes, clip_on=False)
 
 plt.savefig('analysis_3d_ridge_plot.png', dpi=150, bbox_inches='tight', facecolor='white')
-print("3D波浪图已保存: analysis_3d_ridge_plot.png")
+plt.savefig('analysis_3d_ridge_plot.pdf', bbox_inches='tight', facecolor='white')
+print("3D波浪图已保存: analysis_3d_ridge_plot.png, analysis_3d_ridge_plot.pdf")
 
 # ============ 创建另一个视角的波浪图（2D岭线图）============
 fig2, ax2 = plt.subplots(figsize=(14, 10))
@@ -217,4 +218,5 @@ ax2.spines['left'].set_visible(False)
 
 plt.tight_layout()
 plt.savefig('analysis_ridge_plot_2d.png', dpi=150, bbox_inches='tight', facecolor='white')
-print("2D岭线图已保存: analysis_ridge_plot_2d.png")
+plt.savefig('analysis_ridge_plot_2d.pdf', bbox_inches='tight', facecolor='white')
+print("2D岭线图已保存: analysis_ridge_plot_2d.png, analysis_ridge_plot_2d.pdf")

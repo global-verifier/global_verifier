@@ -79,7 +79,8 @@ for idx, sr in enumerate(success_rates):
 poly = PolyCollection(verts, facecolors=cs, edgecolors='white', linewidths=1.5, alpha=0.7)
 ax.add_collection3d(poly, zs=zs, zdir='y')
 
-# 再绘制线条轮廓
+# 再绘制线条轮廓，并标记 best alpha (在插值曲线的实际最高点)
+best_alphas = []  # 存储每个 SR 的最佳 alpha
 for idx, sr in enumerate(success_rates):
     rates = [results[sr][alpha] for alpha in alphas]
     
@@ -90,7 +91,26 @@ for idx, sr in enumerate(success_rates):
     except:
         y_smooth = np.interp(x_smooth, alphas, rates)
     
+    # 找到插值曲线的实际最高点
+    peak_idx = np.argmax(y_smooth)
+    best_alpha = x_smooth[peak_idx]
+    best_rate = y_smooth[peak_idx]
+    best_alphas.append((best_alpha, best_rate))
+    
     ax.plot(x_smooth, [idx] * len(x_smooth), y_smooth, color=colors[idx], linewidth=2.5, zorder=10)
+    
+    # 标记 best alpha - 使用星形标记 (在插值曲线最高点)
+    ax.scatter([best_alpha], [idx], [best_rate], 
+               marker='*', s=200, c='white', edgecolors=colors[idx], 
+               linewidths=2, zorder=20)
+    ax.scatter([best_alpha], [idx], [best_rate], 
+               marker='*', s=100, c=colors[idx], edgecolors='none', 
+               zorder=21)
+
+# 添加 best alpha 的垂直虚线连接到底部
+for idx, (best_alpha, best_rate) in enumerate(best_alphas):
+    ax.plot([best_alpha, best_alpha], [idx, idx], [0, best_rate], 
+            color=colors[idx], linestyle='--', linewidth=1, alpha=0.5, zorder=5)
 
 # 设置坐标轴
 ax.set_xlim(min(alphas), max(alphas))

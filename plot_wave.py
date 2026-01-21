@@ -126,7 +126,7 @@ ax.set_zlim(0, 60)
 
 ax.set_xlabel('Alpha', fontsize=12, labelpad=10)
 ax.set_ylabel('Slipperiness', fontsize=12, labelpad=10)
-ax.set_zlabel('Performance (%)', fontsize=12, labelpad=10)
+ax.set_zlabel('Completion Rate (%)', fontsize=12, labelpad=15, rotation=90)
 
 # 设置 y 轴刻度 (显示 slipperiness = 1 - transition_prob)
 ax.set_yticks(range(len(transition_probs)))
@@ -208,7 +208,7 @@ for idx, tp in enumerate(reversed(transition_probs)):
 ax2.set_xlim(min(alphas) - 2, max(alphas) + 18)
 ax2.set_ylim(-2, len(transition_probs) * offset + 55)
 ax2.set_xlabel('Alpha', fontsize=13)
-ax2.set_ylabel('Performance (%) + Offset', fontsize=13)
+ax2.set_ylabel('Completion Rate (%)', fontsize=13)
 ax2.set_title('FrozenLake Performance Ridge Plot\n(144 experiments across 8 Slipperiness levels)', fontsize=14, fontweight='bold')
 
 # 隐藏 y 轴刻度

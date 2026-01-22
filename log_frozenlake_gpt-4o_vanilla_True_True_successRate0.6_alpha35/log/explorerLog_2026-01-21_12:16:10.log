@@ -1,0 +1,1386 @@
+########################################################
+Start exploring at 2026-01-21_12:16:10
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:19.053978_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:19.053978_4-4_2', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': None}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:19.786315_4-4_2-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '01-21_12:16:19.053978_4-4_2', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': None}, {'id': '01-21_12:16:19.786315_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': None}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:20.663324_4-4_2-1-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 3
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 3
+Final score: 0
+Action path: [2, 1, 2]
+End exploring at 2026-01-21_12:16:20
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 3
+[BEFORE] number of deprecated experiences: 0
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 0, groups: []
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 3
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 3, ids: ['01-21_12:16:19.786315_4-4_2-1', '01-21_12:16:20.663324_4-4_2-1-2', '01-21_12:16:19.053978_4-4_2']
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.80
+[MDP] Stored new exp with probability 0.03
+[MDP] Stored new exp with probability 0.66
+[MDP] Stored new exp with probability 0.11
+[MDP] Stored new exp with probability 0.23
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 6
+[AFTER] number of deprecated experiences: 3
+########################################################
+Start exploring at 2026-01-21_12:16:20
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.689762_01-21_12:16:19.786315_4-4_2-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:20.690815_01-21_12:16:19.786315_4-4_2-1_prob0.80', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.8, 'max_score': None}, {'id': '01-21_12:16:20.691655_01-21_12:16:19.786315_4-4_2-1_prob0.03', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.02857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': None}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:21.474770_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:22.376141_4-4_1-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:23.398901_4-4_1-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [2, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 3
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 3
+Final score: 0
+Action path: [1, 2, 2]
+End exploring at 2026-01-21_12:16:23
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 9
+[BEFORE] number of deprecated experiences: 3
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'01-21_12:16:21.474770_4-4_1', '01-21_12:16:20.690815_01-21_12:16:19.786315_4-4_2-1_prob0.80'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 1, ids: ['01-21_12:16:21.474770_4-4_1']
+[MDP] Stored new exp with probability 0.69
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.14
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 10
+[AFTER] number of deprecated experiences: 5
+########################################################
+Start exploring at 2026-01-21_12:16:23
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:20.689762_01-21_12:16:19.786315_4-4_2-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:20.691655_01-21_12:16:19.786315_4-4_2-1_prob0.03', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.02857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:23.421941_01-21_12:16:21.474770_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:23.423381_01-21_12:16:21.474770_4-4_1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:23.424676_01-21_12:16:21.474770_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:24.096531_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:22.376141_4-4_1-2', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:24.883686_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:23.398901_4-4_1-2-2', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:25.787650_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '01-21_12:16:23.398901_4-4_1-2-2', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '01-21_12:16:25.787650_4-4_1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:26.587555_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [3, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:27.532066_4-4_1-1-1-1-2
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [4, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:28.318893_4-4_1-1-1-1-2-2
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [4, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:29.241094_4-4_1-1-1-1-2-2-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [3, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 7
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 7
+Final score: 0
+Action path: [1, 1, 1, 1, 2, 2, 2]
+End exploring at 2026-01-21_12:16:29
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [3, 0], 'tile_type': 'F'}, {'cur_pos': [4, 0], 'tile_type': 'F'}, {'cur_pos': [4, 1], 'tile_type': 'F'}, {'cur_pos': [3, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 17
+[BEFORE] number of deprecated experiences: 5
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'01-21_12:16:20.689762_01-21_12:16:19.786315_4-4_2-1_prob0.17', '01-21_12:16:23.424676_01-21_12:16:21.474770_4-4_1_prob0.14'}, {'01-21_12:16:20.691655_01-21_12:16:19.786315_4-4_2-1_prob0.03', '01-21_12:16:23.423381_01-21_12:16:21.474770_4-4_1_prob0.17'}, {'01-21_12:16:24.096531_4-4_1', '01-21_12:16:23.421941_01-21_12:16:21.474770_4-4_1_prob0.69'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 3
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 4, ids: ['01-21_12:16:24.096531_4-4_1', '01-21_12:16:23.398901_4-4_1-2-2', '01-21_12:16:25.787650_4-4_1-1-1', '01-21_12:16:26.587555_4-4_1-1-1-1']
+[MDP] Stored new exp with probability 0.69
+[MDP] Stored new exp with probability 0.20
+[MDP] Stored new exp with probability 0.11
+[MDP] Stored new exp with probability 0.60
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.23
+[MDP] Stored new exp with probability 0.60
+[MDP] Stored new exp with probability 0.23
+[MDP] Stored new exp with probability 0.17
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 19
+[AFTER] number of deprecated experiences: 12
+########################################################
+Start exploring at 2026-01-21_12:16:29
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:23.423381_01-21_12:16:21.474770_4-4_1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:23.424676_01-21_12:16:21.474770_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 0.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:29.272853_01-21_12:16:24.096531_4-4_1_prob0.11', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.11428571428571428, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:30.020005_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 9, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:23.423381_01-21_12:16:21.474770_4-4_1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:23.424676_01-21_12:16:21.474770_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 0.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:29.272853_01-21_12:16:24.096531_4-4_1_prob0.11', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:30.020005_4-4_1', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:30.946433_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '01-21_12:16:22.376141_4-4_1-2', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 0.0}, {'id': '01-21_12:16:24.883686_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:31.777135_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [1, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 3
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 3
+Final score: 0
+Action path: [1, 1, 1]
+End exploring at 2026-01-21_12:16:31
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 22
+[BEFORE] number of deprecated experiences: 12
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20', '01-21_12:16:23.423381_01-21_12:16:21.474770_4-4_1_prob0.17'}, {'01-21_12:16:30.020005_4-4_1', '01-21_12:16:29.272853_01-21_12:16:24.096531_4-4_1_prob0.11', '01-21_12:16:23.424676_01-21_12:16:21.474770_4-4_1_prob0.14'}, {'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:30.946433_4-4_1-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 3
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 4, ids: ['01-21_12:16:24.883686_4-4_1-1', '01-21_12:16:31.777135_4-4_1-1-1', '01-21_12:16:30.020005_4-4_1', '01-21_12:16:22.376141_4-4_1-2']
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.54
+[MDP] Stored new exp with probability 0.29
+[MDP] Stored new exp with probability 0.14
+[MDP] Stored new exp with probability 0.60
+[MDP] Stored new exp with probability 0.26
+[MDP] Stored new exp with probability 0.20
+[MDP] Stored new exp with probability 0.60
+[MDP] Stored new exp with probability 0.20
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 23
+[AFTER] number of deprecated experiences: 20
+########################################################
+Start exploring at 2026-01-21_12:16:31
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.819276_01-21_12:16:30.020005_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.14285714285714285, 'max_score': 0.0}, {'id': '01-21_12:16:31.821282_01-21_12:16:30.020005_4-4_1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2571428571428571, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:32.777045_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:33.531035_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.300985_01-21_12:16:25.787650_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:34.394064_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [3, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:27.532066_4-4_1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:35.052931_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [4, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:28.318893_4-4_1-1-1-1-2-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2, 2], 'st': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:35.895849_4-4_1-1-1-1-2
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [4, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:29.241094_4-4_1-1-1-1-2-2-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2, 2, 2], 'st': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 1], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:36.830736_4-4_1-1-1-1-2-2
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [4, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:37.755125_4-4_1-1-1-1-2-2-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [4, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:38.264642_4-4_1-1-1-1-2-2-2-2
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 8
+Final score: 1.0
+Action path: [1, 1, 1, 1, 2, 2, 2, 2]
+End exploring at 2026-01-21_12:16:38
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [3, 0], 'tile_type': 'F'}, {'cur_pos': [4, 0], 'tile_type': 'F'}, {'cur_pos': [4, 1], 'tile_type': 'F'}, {'cur_pos': [4, 2], 'tile_type': 'F'}, {'cur_pos': [4, 3], 'tile_type': 'F'}, {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 31
+[BEFORE] number of deprecated experiences: 20
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 5, groups: [{'01-21_12:16:35.895849_4-4_1-1-1-1-2', '01-21_12:16:28.318893_4-4_1-1-1-1-2-2'}, {'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:32.777045_4-4_1', '01-21_12:16:31.821282_01-21_12:16:30.020005_4-4_1_prob0.60'}, {'01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20', '01-21_12:16:31.819276_01-21_12:16:30.020005_4-4_1_prob0.14'}, {'01-21_12:16:34.394064_4-4_1-1-1', '01-21_12:16:29.300985_01-21_12:16:25.787650_4-4_1-1-1_prob0.60'}, {'01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', '01-21_12:16:33.531035_4-4_1-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 2
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 3, ids: ['01-21_12:16:29.241094_4-4_1-1-1-1-2-2-2', '01-21_12:16:36.830736_4-4_1-1-1-1-2-2', '01-21_12:16:34.394064_4-4_1-1-1']
+[MDP] Stored new exp with probability 0.20
+[MDP] Stored new exp with probability 0.51
+[MDP] Stored new exp with probability 0.29
+[MDP] Stored new exp with probability 0.26
+[MDP] Stored new exp with probability 0.14
+[MDP] Stored new exp with probability 0.60
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 28
+[AFTER] number of deprecated experiences: 29
+########################################################
+Start exploring at 2026-01-21_12:16:38
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2571428571428571, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:39.042052_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:16:39
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 29
+[BEFORE] number of deprecated experiences: 29
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'01-21_12:16:39.042052_4-4_1', '01-21_12:16:29.271033_01-21_12:16:24.096531_4-4_1_prob0.20'}, {'01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23', '01-21_12:16:38.327553_01-21_12:16:34.394064_4-4_1-1-1_prob0.14'}, {'01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', '01-21_12:16:38.325366_01-21_12:16:34.394064_4-4_1-1-1_prob0.26'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 1, ids: ['01-21_12:16:39.042052_4-4_1']
+[MDP] Stored new exp with probability 0.66
+[MDP] Stored new exp with probability 0.20
+[MDP] Stored new exp with probability 0.14
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 28
+[AFTER] number of deprecated experiences: 33
+########################################################
+Start exploring at 2026-01-21_12:16:39
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.058264_01-21_12:16:39.042052_4-4_1_prob0.66', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:39.567998_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 9, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.058264_01-21_12:16:39.042052_4-4_1_prob0.66', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:39.567998_4-4_1', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:40.382776_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 10, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.058264_01-21_12:16:39.042052_4-4_1_prob0.66', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:39.567998_4-4_1', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}, {'id': '01-21_12:16:40.382776_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:41.207580_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 11, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.058264_01-21_12:16:39.042052_4-4_1_prob0.66', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6571428571428571, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:39.567998_4-4_1', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}, {'id': '01-21_12:16:40.382776_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}, {'id': '01-21_12:16:41.207580_4-4_1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:42.055219_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 4
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 4
+Final score: 0
+Action path: [1, 1, 1, 1]
+End exploring at 2026-01-21_12:16:42
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 32
+[BEFORE] number of deprecated experiences: 33
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:39.058264_01-21_12:16:39.042052_4-4_1_prob0.66'}, {'01-21_12:16:41.207580_4-4_1-1-1', '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', '01-21_12:16:39.567998_4-4_1', '01-21_12:16:31.823158_01-21_12:16:30.020005_4-4_1_prob0.26', '01-21_12:16:40.382776_4-4_1-1'}, {'01-21_12:16:42.055219_4-4_1-1-1-1', '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 26
+[AFTER] number of deprecated experiences: 39
+########################################################
+Start exploring at 2026-01-21_12:16:42
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:42.946665_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:16:42
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 27
+[BEFORE] number of deprecated experiences: 39
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', '01-21_12:16:42.946665_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 26
+[AFTER] number of deprecated experiences: 40
+########################################################
+Start exploring at 2026-01-21_12:16:42
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:43.885534_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:44.472576_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:45.136451_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:45.136451_4-4_1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:46.367682_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:45.136451_4-4_1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:46.367682_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:47.343866_4-4_1-1-1-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [3, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '01-21_12:16:27.532066_4-4_1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:35.052931_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:48.239461_4-4_1-1-1-1-1-2
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 9, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:45.136451_4-4_1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:46.367682_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:47.343866_4-4_1-1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:49.344951_4-4_1-1-1-1-1-2-1
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [3, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 3, exps: [{'id': '01-21_12:16:27.532066_4-4_1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:35.052931_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:48.239461_4-4_1-1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:49.846544_4-4_1-1-1-1-1-2-1-2
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [3, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 8
+Final score: 0
+Action path: [1, 1, 1, 1, 1, 2, 1, 2]
+End exploring at 2026-01-21_12:16:49
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [3, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [3, 0], 'tile_type': 'F'}, {'cur_pos': [3, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 34
+[BEFORE] number of deprecated experiences: 40
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 4, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:43.885534_4-4_1'}, {'01-21_12:16:45.136451_4-4_1-1-1', '01-21_12:16:29.303650_01-21_12:16:25.787650_4-4_1-1-1_prob0.17', '01-21_12:16:46.367682_4-4_1-1-1-1'}, {'01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', '01-21_12:16:44.472576_4-4_1-1'}, {'01-21_12:16:49.344951_4-4_1-1-1-1-1-2-1', '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', '01-21_12:16:47.343866_4-4_1-1-1-1-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 4
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 5, ids: ['01-21_12:16:35.052931_4-4_1-1-1-1', '01-21_12:16:45.136451_4-4_1-1-1', '01-21_12:16:48.239461_4-4_1-1-1-1-1-2', '01-21_12:16:49.846544_4-4_1-1-1-1-1-2-1-2', '01-21_12:16:27.532066_4-4_1-1-1-1-2']
+[MDP] Stored new exp with probability 0.60
+[MDP] Stored new exp with probability 0.23
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.71
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.11
+[MDP] Stored new exp with probability 0.31
+[MDP] Stored new exp with probability 0.54
+[MDP] Stored new exp with probability 0.14
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 51
+########################################################
+Start exploring at 2026-01-21_12:16:49
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:50.932321_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:51.570741_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:51.570741_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:52.534299_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:51.570741_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:16:52.534299_4-4_1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:53.572076_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 4
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 4
+Final score: 0
+Action path: [1, 1, 1, 1]
+End exploring at 2026-01-21_12:16:53
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 36
+[BEFORE] number of deprecated experiences: 51
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 5, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:50.932321_4-4_1'}, {'01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11', '01-21_12:16:29.302365_01-21_12:16:25.787650_4-4_1-1-1_prob0.23'}, {'01-21_12:16:53.572076_4-4_1-1-1-1', '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17'}, {'01-21_12:16:52.534299_4-4_1-1-1', '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', '01-21_12:16:51.570741_4-4_1-1'}, {'01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', '01-21_12:16:49.917433_01-21_12:16:45.136451_4-4_1-1-1_prob0.71'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 30
+[AFTER] number of deprecated experiences: 57
+########################################################
+Start exploring at 2026-01-21_12:16:53
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:54.489967_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:16:54
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 31
+[BEFORE] number of deprecated experiences: 57
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'01-21_12:16:54.489967_4-4_1', '01-21_12:16:39.059968_01-21_12:16:39.042052_4-4_1_prob0.20'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 1, ids: ['01-21_12:16:54.489967_4-4_1']
+[MDP] Stored new exp with probability 0.63
+[MDP] Stored new exp with probability 0.29
+[MDP] Stored new exp with probability 0.09
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 59
+########################################################
+Start exploring at 2026-01-21_12:16:54
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:54.510157_01-21_12:16:54.489967_4-4_1_prob0.63', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6285714285714286, 'max_score': 1.0}, {'id': '01-21_12:16:54.513594_01-21_12:16:54.489967_4-4_1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.2857142857142857, 'max_score': 0.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:55.350326_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:16:55
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 33
+[BEFORE] number of deprecated experiences: 59
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:54.510157_01-21_12:16:54.489967_4-4_1_prob0.63'}, {'01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', '01-21_12:16:39.061644_01-21_12:16:39.042052_4-4_1_prob0.14'}, {'01-21_12:16:55.350326_4-4_1', '01-21_12:16:54.513594_01-21_12:16:54.489967_4-4_1_prob0.29'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 1, ids: ['01-21_12:16:55.350326_4-4_1']
+[MDP] Stored new exp with probability 0.63
+[MDP] Stored new exp with probability 0.23
+[MDP] Stored new exp with probability 0.14
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 63
+########################################################
+Start exploring at 2026-01-21_12:16:55
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.375871_01-21_12:16:55.350326_4-4_1_prob0.63', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6285714285714286, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:55.382407_01-21_12:16:55.350326_4-4_1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.14285714285714285, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:55.980113_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:56.640044_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:56.640044_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:57.267373_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [1, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 3
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 3
+Final score: 0
+Action path: [1, 1, 1]
+End exploring at 2026-01-21_12:16:57
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 35
+[BEFORE] number of deprecated experiences: 63
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 4, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:55.375871_01-21_12:16:55.350326_4-4_1_prob0.63', '01-21_12:16:55.980113_4-4_1'}, {'01-21_12:16:57.267373_4-4_1-1-1', '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17'}, {'01-21_12:16:56.640044_4-4_1-1', '01-21_12:16:31.807455_01-21_12:16:24.883686_4-4_1-1_prob0.29'}, {'01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', '01-21_12:16:55.382407_01-21_12:16:55.350326_4-4_1_prob0.14'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 1, ids: ['01-21_12:16:56.640044_4-4_1-1']
+[MDP] Stored new exp with probability 0.77
+[MDP] Stored new exp with probability 0.14
+[MDP] Stored new exp with probability 0.09
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 69
+########################################################
+Start exploring at 2026-01-21_12:16:57
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:58.228524_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:58.228524_4-4_1', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:58.916223_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:57.302375_01-21_12:16:56.640044_4-4_1-1_prob0.77', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.7714285714285715, 'max_score': 1.0}, {'id': '01-21_12:16:57.305727_01-21_12:16:56.640044_4-4_1-1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.08571428571428572, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:16:59.754122_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:49.920049_01-21_12:16:45.136451_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.11428571428571428, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:00.597619_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:49.920049_01-21_12:16:45.136451_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:17:00.597619_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:01.437519_4-4_1-1-1-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:49.920049_01-21_12:16:45.136451_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.11428571428571428, 'max_score': 0.0}, {'id': '01-21_12:17:00.597619_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:17:01.437519_4-4_1-1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:02.349730_4-4_1-1-1-1-1-1
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [2, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 6
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 6
+Final score: 0
+Action path: [1, 1, 1, 1, 1, 1]
+End exploring at 2026-01-21_12:17:02
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [2, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 38
+[BEFORE] number of deprecated experiences: 69
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 6, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:16:58.916223_4-4_1-1'}, {'01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', '01-21_12:16:31.803471_01-21_12:16:24.883686_4-4_1-1_prob0.17'}, {'01-21_12:16:59.754122_4-4_1-1-1', '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', '01-21_12:16:57.302375_01-21_12:16:56.640044_4-4_1-1_prob0.77'}, {'01-21_12:16:49.920049_01-21_12:16:45.136451_4-4_1-1-1_prob0.17', '01-21_12:17:01.437519_4-4_1-1-1-1-1', '01-21_12:17:00.597619_4-4_1-1-1-1'}, {'01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11', '01-21_12:17:02.349730_4-4_1-1-1-1-1-1'}, {'01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', '01-21_12:16:58.228524_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 30
+[AFTER] number of deprecated experiences: 77
+########################################################
+Start exploring at 2026-01-21_12:17:02
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:03.106163_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:17:03
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 31
+[BEFORE] number of deprecated experiences: 77
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', '01-21_12:17:03.106163_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 30
+[AFTER] number of deprecated experiences: 78
+########################################################
+Start exploring at 2026-01-21_12:17:03
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:03.816807_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:17:03
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 31
+[BEFORE] number of deprecated experiences: 78
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', '01-21_12:17:03.816807_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 30
+[AFTER] number of deprecated experiences: 79
+########################################################
+Start exploring at 2026-01-21_12:17:03
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:04.485445_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:57.305727_01-21_12:16:56.640044_4-4_1-1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.08571428571428572, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:05.763169_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:57.305727_01-21_12:16:56.640044_4-4_1-1_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.14285714285714285, 'max_score': 1.0}, {'id': '01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.08571428571428572, 'max_score': 0.0}, {'id': '01-21_12:17:05.763169_4-4_1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:06.953102_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [1, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 3
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 3
+Final score: 0
+Action path: [1, 1, 1]
+End exploring at 2026-01-21_12:17:06
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 33
+[BEFORE] number of deprecated experiences: 79
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:17:04.485445_4-4_1'}, {'01-21_12:17:05.763169_4-4_1-1', '01-21_12:16:57.305727_01-21_12:16:56.640044_4-4_1-1_prob0.14'}, {'01-21_12:17:06.953102_4-4_1-1-1', '01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 1
+Total conflict exp len: 1, ids: ['01-21_12:17:05.763169_4-4_1-1']
+[MDP] Stored new exp with probability 0.49
+[MDP] Stored new exp with probability 0.31
+[MDP] Stored new exp with probability 0.20
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 83
+########################################################
+Start exploring at 2026-01-21_12:17:07
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:07.957137_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 8, exps: [{'id': '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.5428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.08571428571428572, 'max_score': 0.0}, {'id': '01-21_12:17:06.998102_01-21_12:17:05.763169_4-4_1-1_prob0.49', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.4857142857142857, 'max_score': 1.0}, {'id': '01-21_12:17:07.004397_01-21_12:17:05.763169_4-4_1-1_prob0.31', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.3142857142857143, 'max_score': 1.0}, {'id': '01-21_12:17:07.009993_01-21_12:17:05.763169_4-4_1-1_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:08.863767_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [2, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:29.286210_01-21_12:16:23.398901_4-4_1-2-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:29.289046_01-21_12:16:23.398901_4-4_1-2-2_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:29.290636_01-21_12:16:23.398901_4-4_1-2-2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 2, 2], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 0.0}, {'id': '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:49.920049_01-21_12:16:45.136451_4-4_1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.17142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1], 'st': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 1], 'tile_type': 'H'}, 'probability': 0.11428571428571428, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:10.197157_4-4_1-1-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [3, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:49.900689_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:49.904212_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:49.907276_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:49.930661_01-21_12:16:27.532066_4-4_1-1-1-1-2_prob0.31', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'probability': 0.3142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:49.932859_01-21_12:16:27.532066_4-4_1-1-1-1-2_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 1], 'tile_type': 'H'}, 'probability': 0.5428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:49.934878_01-21_12:16:27.532066_4-4_1-1-1-1-2_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.14285714285714285, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:11.820727_4-4_1-1-1-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [4, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '01-21_12:16:35.895849_4-4_1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:13.075031_4-4_1-1-1-1-2
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [3, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 7, exps: [{'id': '01-21_12:16:49.900689_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:16:49.904212_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:49.907276_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.17', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 1], 'tile_type': 'H'}, 'probability': 0.17142857142857143, 'max_score': 0.0}, {'id': '01-21_12:16:49.930661_01-21_12:16:27.532066_4-4_1-1-1-1-2_prob0.31', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'probability': 0.3142857142857143, 'max_score': 1.0}, {'id': '01-21_12:16:49.932859_01-21_12:16:27.532066_4-4_1-1-1-1-2_prob0.54', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 1], 'tile_type': 'H'}, 'probability': 0.5428571428571428, 'max_score': 0.0}, {'id': '01-21_12:16:49.934878_01-21_12:16:27.532066_4-4_1-1-1-1-2_prob0.14', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.14285714285714285, 'max_score': 0.0}, {'id': '01-21_12:17:11.820727_4-4_1-1-1-1', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1], 'st': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:14.019243_4-4_1-1-1-1-2-1
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [4, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '01-21_12:16:35.895849_4-4_1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'max_score': 1.0}, {'id': '01-21_12:17:13.075031_4-4_1-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2], 'st': {'cur_pos': [4, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 0], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:14.871607_4-4_1-1-1-1-2-1-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [4, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 3, exps: [{'id': '01-21_12:16:38.308855_01-21_12:16:36.830736_4-4_1-1-1-1-2-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2, 2], 'st': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 1], 'tile_type': 'H'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:38.311755_01-21_12:16:36.830736_4-4_1-1-1-1-2-2_prob0.51', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2, 2], 'st': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 2], 'tile_type': 'F'}, 'probability': 0.5142857142857142, 'max_score': 1.0}, {'id': '01-21_12:16:38.314388_01-21_12:16:36.830736_4-4_1-1-1-1-2-2_prob0.29', 'reproduce_method': 'action_path', 'action_path': [1, 1, 1, 1, 2, 2], 'st': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [4, 1], 'tile_type': 'F'}, 'probability': 0.2857142857142857, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:15.787135_4-4_1-1-1-1-2-1-2-2
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [3, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 8
+Final score: 0
+Action path: [1, 1, 1, 1, 2, 1, 2, 2]
+End exploring at 2026-01-21_12:17:15
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [2, 0], 'tile_type': 'F'}, {'cur_pos': [3, 0], 'tile_type': 'F'}, {'cur_pos': [4, 0], 'tile_type': 'F'}, {'cur_pos': [3, 0], 'tile_type': 'F'}, {'cur_pos': [4, 0], 'tile_type': 'F'}, {'cur_pos': [4, 1], 'tile_type': 'F'}, {'cur_pos': [3, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 40
+[BEFORE] number of deprecated experiences: 83
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 7, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:17:07.957137_4-4_1'}, {'01-21_12:17:08.863767_4-4_1-1', '01-21_12:16:31.805537_01-21_12:16:24.883686_4-4_1-1_prob0.54', '01-21_12:17:06.998102_01-21_12:17:05.763169_4-4_1-1_prob0.49'}, {'01-21_12:17:14.871607_4-4_1-1-1-1-2-1-2', '01-21_12:16:35.895849_4-4_1-1-1-1-2'}, {'01-21_12:17:15.787135_4-4_1-1-1-1-2-1-2-2', '01-21_12:16:38.308855_01-21_12:16:36.830736_4-4_1-1-1-1-2-2_prob0.20'}, {'01-21_12:17:10.197157_4-4_1-1-1', '01-21_12:16:38.329623_01-21_12:16:34.394064_4-4_1-1-1_prob0.60'}, {'01-21_12:17:14.019243_4-4_1-1-1-1-2-1', '01-21_12:16:49.900689_01-21_12:16:35.052931_4-4_1-1-1-1_prob0.60', '01-21_12:17:11.820727_4-4_1-1-1-1'}, {'01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', '01-21_12:17:07.009993_01-21_12:17:05.763169_4-4_1-1_prob0.20'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 2
+Type 2 (no-prob vs has-prob, new st1) conflicts: 2
+Total conflict exp len: 4, ids: ['01-21_12:17:10.197157_4-4_1-1-1', '01-21_12:17:08.863767_4-4_1-1', '01-21_12:17:13.075031_4-4_1-1-1-1-2', '01-21_12:16:35.895849_4-4_1-1-1-1-2']
+[MDP] Stored new exp with probability 0.51
+[MDP] Stored new exp with probability 0.29
+[MDP] Stored new exp with probability 0.20
+[MDP] Stored new exp with probability 0.60
+[MDP] Stored new exp with probability 0.17
+[MDP] Stored new exp with probability 0.23
+[MDP] Stored new exp with probability 0.69
+[MDP] Stored new exp with probability 0.06
+[MDP] Stored new exp with probability 0.26
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 36
+[AFTER] number of deprecated experiences: 96
+########################################################
+Start exploring at 2026-01-21_12:17:15
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:16.716607_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-01-21_12:17:16
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 37
+[BEFORE] number of deprecated experiences: 96
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 5, groups: [{'01-21_12:16:49.920049_01-21_12:16:45.136451_4-4_1-1-1_prob0.17', '01-21_12:17:15.851280_01-21_12:17:10.197157_4-4_1-1-1_prob0.20'}, {'01-21_12:17:15.848534_01-21_12:17:10.197157_4-4_1-1-1_prob0.29', '01-21_12:16:49.922584_01-21_12:16:45.136451_4-4_1-1-1_prob0.11'}, {'01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', '01-21_12:17:16.716607_4-4_1'}, {'01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', '01-21_12:17:15.860688_01-21_12:17:08.863767_4-4_1-1_prob0.17'}, {'01-21_12:17:15.863115_01-21_12:17:08.863767_4-4_1-1_prob0.23', '01-21_12:17:07.004397_01-21_12:17:05.763169_4-4_1-1_prob0.31'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 101
+########################################################
+Start exploring at 2026-01-21_12:17:16
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SHHHH
+FHHHH
+FHHHH
+FHHHH
+FFFFG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:20.703693_01-21_12:16:19.053978_4-4_2_prob0.66', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.6571428571428571, 'max_score': 0.0}, {'id': '01-21_12:16:20.704465_01-21_12:16:19.053978_4-4_2_prob0.11', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.11428571428571428, 'max_score': 1.0}, {'id': '01-21_12:16:20.705159_01-21_12:16:19.053978_4-4_2_prob0.23', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.22857142857142856, 'max_score': 1.0}, {'id': '01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.6857142857142857, 'max_score': 1.0}, {'id': '01-21_12:16:54.516857_01-21_12:16:54.489967_4-4_1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.08571428571428572, 'max_score': 1.0}, {'id': '01-21_12:16:55.379157_01-21_12:16:55.350326_4-4_1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'probability': 0.22857142857142856, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:17.588608_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 6, exps: [{'id': '01-21_12:16:31.832813_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'probability': 0.2, 'max_score': 0.0}, {'id': '01-21_12:16:31.834391_01-21_12:16:22.376141_4-4_1-2_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.6, 'max_score': 0.0}, {'id': '01-21_12:16:31.835987_01-21_12:16:22.376141_4-4_1-2_prob0.20', 'reproduce_method': 'action_path', 'action_path': [1, 2], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.2, 'max_score': 1.0}, {'id': '01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'probability': 0.08571428571428572, 'max_score': 0.0}, {'id': '01-21_12:17:15.858179_01-21_12:17:08.863767_4-4_1-1_prob0.60', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 0], 'tile_type': 'F'}, 'probability': 0.6, 'max_score': 1.0}, {'id': '01-21_12:17:15.863115_01-21_12:17:08.863767_4-4_1-1_prob0.23', 'reproduce_method': 'action_path', 'action_path': [1, 1], 'st': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'probability': 0.22857142857142856, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 01-21_12:17:18.999369_4-4_1-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 2
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'H', 'H', 'H', 'H'], ['F', 'F', 'F', 'F', 'G']]
+Step count: 2
+Final score: 0
+Action path: [1, 1]
+End exploring at 2026-01-21_12:17:19
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'F'}, {'cur_pos': [1, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 34
+[BEFORE] number of deprecated experiences: 101
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 2, groups: [{'01-21_12:16:29.269067_01-21_12:16:24.096531_4-4_1_prob0.69', '01-21_12:17:17.588608_4-4_1'}, {'01-21_12:16:57.308719_01-21_12:16:56.640044_4-4_1-1_prob0.09', '01-21_12:17:18.999369_4-4_1-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Type 1 (no-prob vs no-prob) conflicts: 0
+Type 2 (no-prob vs has-prob, new st1) conflicts: 0
+Total conflict exp len: 0, ids: []
+No conflicts to resolve
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 32
+[AFTER] number of deprecated experiences: 103

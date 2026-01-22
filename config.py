@@ -8,14 +8,14 @@ explorer_settings = {
     "use_experience": True,   # Whether to retrieve and use experiences in prompts
     "save_experience": True,  # Whether to save new experiences to storage
     "use_global_verifier": False,  # Whether to use global verifier (refine_experience) after each explore
-    "conflict_soultion": "st", # "st" or "conflict"
+    "conflict_soultion": "mdp", # "st" or "conflict" or "mdp"
     # Plug-in settings
     "model_name": "llama3.1",
     "env_name": "frozenlake",  # Change env
     "backend_env": "frozenlake-memorybank",  # Change backend
     "storage_path": "./storage/exp_store.json",
     "depreiciate_exp_store_path": "./storage/depreiciate_exp_store.json",
-    "alpha": 10,
+    "alpha": 50,
 }
 model_path = {
     # llama3 models
@@ -57,6 +57,7 @@ api_model_name = {
     # "deepseek-v3": "deepseek-v3",
 }
 api = {
-    "base_url": "https://hk.yi-zhan.top/v1",
+    "base_url": "https://vip.yi-zhan.top/v1",
+    "OPENAI_API_KEY": "sk-c7K6jBoQafByUXUV6d9fEf43Da8843Cc802dBa6c2bBf97Bc",
     # "base_url": "https://openrouter.ai/api/v1",
 }

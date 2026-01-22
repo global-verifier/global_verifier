@@ -55,6 +55,7 @@ def load_adaptor(env_name: str, model_name: str, **kwargs) -> BaseEnvAdaptor:
             model_name,
             desc=kwargs.get("desc"),
             goal_rewards=kwargs.get("goal_rewards"),
+            success_rate=kwargs.get("success_rate"),
         )
     elif base_env == "mountaincar":
         from env_adaptors.mountainCar_adaptor import MountainCarAdaptor

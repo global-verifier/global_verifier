@@ -56,6 +56,18 @@ def build_argparser() -> argparse.ArgumentParser:
         default=True,
         help="Whether to use API model backend when loading the explorer model.",
     )
+    p.add_argument(
+        "--alpha",
+        type=int,
+        default=10,
+        help="Number of samples for MDP probability estimation (default: 10).",
+    )
+    p.add_argument(
+        "--success-rate",
+        type=float,
+        default=None,
+        help="Success rate for FrozenLake environment (0.0-1.0). If None, uses config default.",
+    )
     return p
 
 
@@ -97,7 +109,9 @@ def main() -> int:
     maps_to_run = [map_0, map_1, map_2]
     env_name = "frozenlake"
 
-    cur_name = f"log_{env_name}_{args.model_name}_{args.memory_env}_{args.use_memory}_{args.use_global_verifier}"
+    # Build run name with success_rate if specified
+    sr_suffix = f"_sr{args.success_rate}" if args.success_rate is not None else ""
+    cur_name = f"log_{env_name}_{args.model_name}_{args.memory_env}_{args.use_memory}_{args.use_global_verifier}_successRate{args.success_rate}_alpha{args.alpha}"
     run_root = os.path.join(args.output_root, cur_name)
     log_dir = os.path.join(run_root, "log")
     backend_log_dir = log_dir
@@ -122,6 +136,8 @@ def main() -> int:
         desc=maps_to_run[0],
         use_api=args.use_api,
         use_global_verifier=args.use_global_verifier,
+        alpha=args.alpha,
+        success_rate=args.success_rate,
     )
 
     for map_idx, cur_map in enumerate(maps_to_run):
@@ -145,6 +161,8 @@ def main() -> int:
             depreiciate_exp_store_path=depreiciate_exp_store_path,
             desc=cur_map,
             use_global_verifier=args.use_global_verifier,
+            alpha=args.alpha,
+            success_rate=args.success_rate,
         )
 
         for i in range(args.episodes_per_map):
@@ -175,4 +193,5 @@ if __name__ == "__main__":
 #   --use-memory true \
 #   --model-name deepseek-chat \
 #   --memory-env memorybank \
-#   --use-global-verifier true
+#   --use-global-verifier true \
+#   --alpha 50

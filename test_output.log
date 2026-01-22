@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/xingkun/global_verifier_gpt-4o/run_frozenlake_cli.py", line 183, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/xingkun/global_verifier_gpt-4o/run_frozenlake_cli.py", line 123, in main
+    e = Explorer(
+        model_name=args.model_name,
+    ...<15 lines>...
+        success_rate=args.success_rate,
+    )
+  File "/home/xingkun/global_verifier_gpt-4o/explorer.py", line 38, in __init__
+    self.explorer_model = load_explorer_model(model_name or explorer_settings["model_name"], use_api=use_api)
+                          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xingkun/global_verifier_gpt-4o/plugin_loader.py", line 16, in load_explorer_model
+    return OpenAIExplorerModel(api_model_name[model_name])
+  File "/home/xingkun/global_verifier_gpt-4o/explorer_model/openai_explorer_model.py", line 15, in __init__
+    raise ValueError("Environment variable OPENAI_API_KEY is not set.")
+ValueError: Environment variable OPENAI_API_KEY is not set.

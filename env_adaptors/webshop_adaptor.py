@@ -17,8 +17,8 @@ _webshop_path = os.path.abspath(_webshop_path)
 if _webshop_path not in sys.path:
     sys.path.insert(0, _webshop_path)
 
-# Import to register the environment with gym
-from web_agent_site.envs import WebAgentTextEnv
+# Import module for side-effect registration in gym (WebAgentTextEnv-v0).
+import web_agent_site.envs  # noqa: F401
 
 SID_PLACEHOLDER = '<session_id>'
 QUERY_PLACEHOLDER = '<query>'

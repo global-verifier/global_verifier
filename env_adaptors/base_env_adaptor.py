@@ -47,11 +47,75 @@ class BaseEnvAdaptor:
             return False, f"Reconstructed state differs, expected: {exp['st1']}, got: {self.get_state()}"
         return True, None
 
+    def reconstruct_st1_detailed(self, exp):
+        """
+        Replay an experience and return a detailed verification result.
+
+        Returns:
+            {
+                "status": "valid" | "invalid" | "replay_infeasible",
+                "stage": str,
+                "message": str | None,
+                "observed_state": dict | None,
+            }
+        """
+        assert exp['action'] == exp['action_path'][-1]
+        self.initialize_env()
+        try:
+            for i in range(len(exp['action_path']) - 1):
+                action = exp['action_path'][i]
+                self.step(action)
+        except Exception as e:
+            return {
+                "status": "replay_infeasible",
+                "stage": "prefix_exception",
+                "message": str(e),
+                "observed_state": None,
+            }
+
+        current_state = self.get_state()
+        if current_state != exp['st']:
+            return {
+                "status": "replay_infeasible",
+                "stage": "st_mismatch",
+                "message": f"Reconstructed state differs, expected: {exp['st']}, got: {current_state}",
+                "observed_state": current_state,
+            }
+
+        try:
+            self.step(exp['action'])
+        except Exception as e:
+            return {
+                "status": "replay_infeasible",
+                "stage": "action_exception",
+                "message": str(e),
+                "observed_state": None,
+            }
+
+        next_state = self.get_state()
+        if next_state != exp['st1']:
+            return {
+                "status": "invalid",
+                "stage": "st1_mismatch",
+                "message": f"Reconstructed state differs, expected: {exp['st1']}, got: {next_state}",
+                "observed_state": next_state,
+            }
+
+        return {
+            "status": "valid",
+            "stage": "success",
+            "message": None,
+            "observed_state": next_state,
+        }
+
     def is_same_state(self, state1, state2):
         return state1 == state2
 
     def format_action(self, action):
         return action
+
+    def get_probe_action_prompt(self, probe_context: dict):
+        return self.get_action_prompt(retrieved_experiences=[], probe_context=probe_context)
 
     # Static
     @staticmethod

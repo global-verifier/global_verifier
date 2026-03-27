@@ -192,20 +192,28 @@ class Explorer:
             raise ValueError(f"Invalid memory environment: {memory_env}")
         self.backend_env = f"{self.env_name}-{memory_env}"
 
-    def get_next_action(self, retrieved_experiences: list = None) -> str:
+    def get_next_action(self, retrieved_experiences: list = None, probe_context: dict = None) -> str:
         if retrieved_experiences is None:
             retrieved_experiences = []
-        get_action_prompt = self.adaptor.get_action_prompt(retrieved_experiences)
+        get_action_prompt = self.adaptor.get_action_prompt(
+            retrieved_experiences,
+            probe_context=probe_context,
+        )
         log_flush(self.promptLogIO, f"Action prompt: [{get_timestamp()}] - {get_action_prompt}")
         raw_action = self.explorer_model.get_next_action(get_action_prompt)
         formatted_action = self.adaptor.format_action(raw_action)
         return formatted_action
 
-    def record_experience(self):
+    def record_experience(self, probe_context: dict = None, is_probe_sample: bool = False):
         """Record the current step's experience to the backend."""
         new_exp = self.adaptor.get_experience()
+        if probe_context is not None and is_probe_sample:
+            new_exp["deferred_probe_sample"] = True
+            new_exp["probe_state_key"] = probe_context.get("state_key")
+            new_exp["probe_target_action"] = probe_context.get("target_action")
         self.exp_backend.store_experience(new_exp)
         log_flush(self.logIO, f"- Experience stored: {new_exp['id']}")
+        return new_exp
 
     def execute_step(self) -> bool:
         """
@@ -231,7 +239,18 @@ class Explorer:
         
         # Retrieve experience
         retrieved_experiences = []
-        if self.use_experience:
+        probe_context = None
+        if self.exp_backend.is_state_pending_verification(cur_state):
+            probe_context = self.exp_backend.get_deferred_probe_context(cur_state)
+            log_flush(
+                self.logIO,
+                f"[DEFERRED_PROBE][VISIT] state={probe_context.get('state_key')} target={probe_context.get('target_action')} progress={probe_context.get('n_samples', 0)}/{probe_context.get('target_alpha')}",
+            )
+            log_flush(
+                self.logIO,
+                f"[DEFERRED_PROBE][MEMORY_BLOCKED] state={probe_context.get('state_key')} blocked_actions={probe_context.get('candidate_actions', [])} safe_memory_actions=[]",
+            )
+        elif self.use_experience:
             retrieved_experiences = self.exp_backend.retrieve_experience(cur_state)
             print(f"Retrieved {len(retrieved_experiences)} experiences: {retrieved_experiences}")
             log_flush(self.logIO, f"- Retrieved experience, len: {len(retrieved_experiences)}, exps: {retrieved_experiences}")
@@ -240,22 +259,47 @@ class Explorer:
             log_flush(self.logIO, f"- Experience retrieval disabled (use_experience=False), using empty experience list")
         
         # Get and validate action (pass retrieved experiences to the prompt if enabled)
-        todo_action = self.get_next_action(retrieved_experiences)
+        todo_action = self.get_next_action(retrieved_experiences, probe_context=probe_context)
         log_flush(self.logIO, f"- Todo action: {todo_action}")
         action_valid = False
+        pending_candidates = probe_context.get("candidate_actions", []) if probe_context is not None else None
+        is_probe_sample = False
         
         for j in range(self.max_action_retries):
             if self.adaptor.is_valid_action(todo_action):
+                if pending_candidates is not None:
+                    if todo_action in pending_candidates:
+                        is_probe_sample = True
+                        log_flush(
+                            self.logIO,
+                            f"[DEFERRED_PROBE][TARGET_ACTION] accepted action {todo_action} from candidate set",
+                        )
+                    else:
+                        log_flush(
+                            self.logIO,
+                            f"[DEFERRED_PROBE][OFF_TARGET] accepted valid non-candidate action {todo_action}; probe budget unchanged",
+                        )
                 log_flush(self.logIO, f"- Action is valid after {j} retries")
                 action_valid = True
                 break
             # Not valid, re-inference and get new action
             print(f"   - Action is not valid: {todo_action}")
             log_flush(self.logIO, f"- Action is not valid: {todo_action}")
-            todo_action = self.get_next_action(retrieved_experiences)
+            todo_action = self.get_next_action(retrieved_experiences, probe_context=probe_context)
             print(f"   - new todo action: {todo_action}")
             log_flush(self.logIO, f"- New todo action: {todo_action}")
         
+        if not action_valid and probe_context is not None:
+            fallback_action = probe_context.get("target_action")
+            if self.adaptor.is_valid_action(fallback_action):
+                todo_action = fallback_action
+                action_valid = True
+                is_probe_sample = True
+                log_flush(
+                    self.logIO,
+                    f"[DEFERRED_PROBE][ACTION_TARGET] Fallback to target action {todo_action}",
+                )
+
         if not action_valid:
             # raise ValueError(f"todo_action {todo_action} is not valid after {self.max_action_retries} retries")
             log_flush(self.logIO, f"todo_action {todo_action} is not valid after {self.max_action_retries} retries")
@@ -267,10 +311,28 @@ class Explorer:
         print(f"Action '{todo_action}' is taken")
         
         # Store experience
+        new_exp = None
         if self.save_experience:
-            self.record_experience()
+            new_exp = self.record_experience(
+                probe_context=probe_context,
+                is_probe_sample=is_probe_sample,
+            )
         else:
             log_flush(self.logIO, f"- Experience saving disabled (save_experience=False), skipping save")
+
+        if probe_context is not None and new_exp is not None and is_probe_sample:
+            self.exp_backend.record_deferred_probe_sample(
+                cur_state,
+                todo_action,
+                new_exp["id"],
+                new_exp["st1"],
+            )
+            if self.exp_backend.deferred_probe_alpha_reached(cur_state, todo_action):
+                log_flush(
+                    self.logIO,
+                    f"[DEFERRED_PROBE][ALPHA_REACHED] state={probe_context.get('state_key')} action={todo_action}",
+                )
+                self.exp_backend.resolve_deferred_probe_action(cur_state, todo_action)
         
         # For memory bank backend, step the memory bank
         self.exp_backend.step()
@@ -334,8 +396,7 @@ class Explorer:
 
     def remove_false_exp(self, exp_id):
         """
-        Verify if an experience's st1 can be reproduced.
-        If not, deprecate the experience.
+        Mark a conflicting state-action pair for deferred verification.
         """
         log_flush(self.logIO, f"-- Verifying exp: {exp_id} ---")
         
@@ -345,16 +406,22 @@ class Explorer:
             return
         
         exp = self.exp_backend.get_exp_by_id(exp_id)
-        
-        # Reconstruct to st1 state directly
-        st1_success, error_message = self.adaptor.reconstruct_st1(exp)
-        
-        if st1_success:
-            log_flush(self.logIO, f"[VALID] {exp_id} - st1 reproduced successfully")
-        else:
-            log_flush(self.logIO, f"[INVALID] {exp_id} - {error_message}")
-            log_flush(self.logIO, f"[DEPRECATE] {exp_id} - st1 cannot be reproduced")
-            self.exp_backend._deprecate_experience(exp_id)
+        if self.exp_backend.is_state_action_pending(exp["st"], exp["action"]):
+            log_flush(self.logIO, f"[DEFERRED_PROBE][SKIP] {exp_id} already pending verification")
+            return
+
+        source_exp_ids = self.exp_backend.get_all_exp_ids_by_state_action(exp["st"], exp["action"])
+        self.exp_backend.mark_state_action_for_deferred_probe(
+            st=exp["st"],
+            action=exp["action"],
+            source_exp_ids=source_exp_ids,
+            alpha=self.alpha,
+            reason="conflict_detected",
+        )
+        log_flush(
+            self.logIO,
+            f"[DEFERRED_PROBE][MARK] {exp_id} - conflict detected, defer to future revisits",
+        )
 
     def resolve_all_exp_conflict_st(self):
         """Resolve the conflict pairs."""

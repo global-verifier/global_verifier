@@ -13,6 +13,8 @@ class BaseExpBackend:
         self.env_name = env_name
         self.storage_path = storage_path
         self.depreiciate_exp_store_path = depreiciate_exp_store_path
+        storage_dir = os.path.dirname(os.fspath(storage_path)) if storage_path is not None else "./storage"
+        self.deferred_probe_store_path = os.path.join(storage_dir, "deferred_probe_store.json")
 
         # Add the logger (must be created before _load_store() since it uses logIO)
         log_dir = log_dir or base_backend_config["log_dir"]
@@ -23,6 +25,7 @@ class BaseExpBackend:
         
         self.exp_store = self._load_store(self.storage_path)
         self.depreiciate_exp_store = self._load_store(self.depreiciate_exp_store_path)
+        self.deferred_probe_store = self._load_generic_store(self.deferred_probe_store_path)
         if not self._is_valid_exp_store():
             raise ValueError(f"Invalid experience store, did not pass the validation.")
 
@@ -61,6 +64,30 @@ class BaseExpBackend:
         log_flush(self.logIO, f"Successfully loaded the store, path: {storage_path}, size: {len(exp_store)}, at {get_timestamp()}")
         return exp_store
 
+    def _load_generic_store(self, storage_path):
+        log_flush(self.logIO, f"########################################################")
+        log_flush(self.logIO, f"Start loading generic store {storage_path} at {get_timestamp()}")
+        if storage_path is None:
+            raise ValueError("storage_path is None, please provide a valid path.")
+
+        store = {}
+        storage_path = os.fspath(storage_path)
+        storage_dir = os.path.dirname(storage_path)
+        if storage_dir:
+            os.makedirs(storage_dir, exist_ok=True)
+        if os.path.isdir(storage_path):
+            raise ValueError(f"Storage path '{storage_path}' is a directory; expected a file.")
+        if not os.path.exists(storage_path):
+            with open(storage_path, 'w') as file:
+                json.dump({}, file)
+            log_flush(self.logIO, f"Generic store not exists, creating a new one at {storage_path}, at {get_timestamp()}")
+            return store
+
+        with open(storage_path, 'r') as file:
+            store = json.load(file)
+        log_flush(self.logIO, f"Successfully loaded generic store, path: {storage_path}, size: {len(store)}, at {get_timestamp()}")
+        return store
+
     def save_store(self) -> None:
         """
         Store the experience store to the storage path.
@@ -74,6 +101,15 @@ class BaseExpBackend:
         with open(self.depreiciate_exp_store_path, 'w') as file:
             json.dump(self.depreiciate_exp_store, file)
         log_flush(self.logIO, f"Save depreiciate store, path: {self.depreiciate_exp_store_path}, size: {len(self.depreiciate_exp_store)}, at {get_timestamp()}")
+        self.save_deferred_probe_store()
+
+    def save_deferred_probe_store(self) -> None:
+        with open(self.deferred_probe_store_path, 'w') as file:
+            json.dump(self.deferred_probe_store, file)
+        log_flush(
+            self.logIO,
+            f"Save deferred probe store, path: {self.deferred_probe_store_path}, size: {len(self.deferred_probe_store)}, at {get_timestamp()}",
+        )
 
     def _loop_detect_exp_conflict(self):
         """
@@ -202,6 +238,48 @@ class BaseExpBackend:
                 results.append(exp_id)
         return results
 
+    def get_all_exp_ids_by_state(self, st) -> list:
+        results = []
+        for store in [self.exp_store, self.depreiciate_exp_store]:
+            for exp_id in store.keys():
+                exp = store[exp_id]
+                if BaseEnvAdaptor.two_states_equal(st, exp['st']):
+                    results.append(exp_id)
+        return results
+
+    def get_all_exps_by_state(self, st) -> list:
+        results = []
+        for store in [self.exp_store, self.depreiciate_exp_store]:
+            for exp in store.values():
+                if BaseEnvAdaptor.two_states_equal(st, exp['st']):
+                    results.append(exp)
+        return results
+
+    def get_exp_ids_by_state_action(self, st, action) -> list:
+        results = []
+        for exp_id in self.exp_store.keys():
+            exp = self.exp_store[exp_id]
+            if BaseEnvAdaptor.two_states_equal(st, exp['st']) and exp['action'] == action:
+                results.append(exp_id)
+        return results
+
+    def get_all_exp_ids_by_state_action(self, st, action) -> list:
+        results = []
+        for store in [self.exp_store, self.depreiciate_exp_store]:
+            for exp_id in store.keys():
+                exp = store[exp_id]
+                if BaseEnvAdaptor.two_states_equal(st, exp['st']) and exp['action'] == action:
+                    results.append(exp_id)
+        return results
+
+    def get_all_exps_by_state_action(self, st, action) -> list:
+        results = []
+        for store in [self.exp_store, self.depreiciate_exp_store]:
+            for exp in store.values():
+                if BaseEnvAdaptor.two_states_equal(st, exp['st']) and exp['action'] == action:
+                    results.append(exp)
+        return results
+
     def retrieve_experience_theta(self, state, theta: float) -> list:
         """
         Retrieve experiences that start from the same state.
@@ -247,6 +325,13 @@ class BaseExpBackend:
         for st in conflict_states:
             exp_ids = self.get_exp_ids_by_state(st)
             all_exp_ids.update(exp_ids)
+        return list(all_exp_ids)
+
+    def get_conflict_exp_ids(self, conflict_pair_ids: list) -> list:
+        all_exp_ids = set()
+        for exp_id_0, exp_id_1 in conflict_pair_ids:
+            all_exp_ids.add(exp_id_0)
+            all_exp_ids.add(exp_id_1)
         return list(all_exp_ids)
 
     def get_unique_st_action_pairs(self, exp_ids: list) -> list:
@@ -408,3 +493,191 @@ class BaseExpBackend:
         Finish a explore trail.
         """
         pass
+
+    # ============ Deferred Active Probing ============
+
+    def get_state_key(self, st) -> str:
+        return BaseEnvAdaptor.get_state_str(st)
+
+    def get_action_key(self, action) -> str:
+        return str(action)
+
+    def get_deferred_probe_task(self, st):
+        return self.deferred_probe_store.get(self.get_state_key(st))
+
+    def is_state_pending_verification(self, st) -> bool:
+        task = self.get_deferred_probe_task(st)
+        return task is not None and task.get("status") == "pending"
+
+    def is_state_action_pending(self, st, action) -> bool:
+        task = self.get_deferred_probe_task(st)
+        if task is None or task.get("status") != "pending":
+            return False
+        action_info = task.get("candidate_actions", {}).get(self.get_action_key(action))
+        return action_info is not None and action_info.get("status") == "pending"
+
+    def mark_state_action_for_deferred_probe(
+        self,
+        st,
+        action,
+        source_exp_ids: list,
+        alpha: int,
+        reason: str = "replay_infeasible",
+    ) -> None:
+        state_key = self.get_state_key(st)
+        action_key = self.get_action_key(action)
+        task = self.deferred_probe_store.get(state_key)
+
+        if task is None:
+            task = {
+                "state": st,
+                "status": "pending",
+                "created_at": get_timestamp(),
+                "updated_at": get_timestamp(),
+                "reason": reason,
+                "memory_block_mode": "block_all_memory_for_this_state",
+                "resolution_policy": "verify_then_realign",
+                "candidate_actions": {},
+            }
+            self.deferred_probe_store[state_key] = task
+            log_flush(self.logIO, f"[DEFERRED_PROBE][MARK] Created pending state {state_key}")
+        candidate_actions = task.setdefault("candidate_actions", {})
+        action_info = candidate_actions.get(action_key)
+        if action_info is None:
+            action_info = {
+                "action": action,
+                "target_alpha": alpha,
+                "n_samples": 0,
+                "sample_exp_ids": [],
+                "source_exp_ids": [],
+                "outcome_hist": {},
+                "status": "pending",
+                "created_at": get_timestamp(),
+                "updated_at": get_timestamp(),
+            }
+            candidate_actions[action_key] = action_info
+            log_flush(self.logIO, f"[DEFERRED_PROBE][MARK] Added candidate action {action_key} for state {state_key}")
+
+        merged_source_ids = set(action_info.get("source_exp_ids", []))
+        merged_source_ids.update(source_exp_ids)
+        action_info["source_exp_ids"] = sorted(merged_source_ids)
+        action_info["target_alpha"] = alpha
+        action_info["status"] = "pending"
+        action_info["updated_at"] = get_timestamp()
+        task["status"] = "pending"
+        task.pop("resolved_at", None)
+        task["updated_at"] = get_timestamp()
+        self.save_deferred_probe_store()
+
+    def get_pending_candidate_actions(self, st) -> list:
+        task = self.get_deferred_probe_task(st)
+        if task is None:
+            return []
+        result = []
+        for action_info in task.get("candidate_actions", {}).values():
+            if action_info.get("status") == "pending":
+                result.append(action_info.get("action"))
+        return result
+
+    def select_deferred_probe_action(self, st):
+        task = self.get_deferred_probe_task(st)
+        if task is None:
+            return None
+        candidates = [
+            info
+            for info in task.get("candidate_actions", {}).values()
+            if info.get("status") == "pending"
+        ]
+        if not candidates:
+            return None
+        candidates.sort(key=lambda info: (info.get("n_samples", 0), self.get_action_key(info.get("action"))))
+        return candidates[0].get("action")
+
+    def get_deferred_probe_context(self, st):
+        task = self.get_deferred_probe_task(st)
+        if task is None or task.get("status") != "pending":
+            return None
+
+        target_action = self.select_deferred_probe_action(st)
+        if target_action is None:
+            return None
+
+        action_info = task.get("candidate_actions", {}).get(self.get_action_key(target_action), {})
+        return {
+            "state_key": self.get_state_key(st),
+            "target_action": target_action,
+            "target_action_key": self.get_action_key(target_action),
+            "target_alpha": action_info.get("target_alpha"),
+            "n_samples": action_info.get("n_samples", 0),
+            "candidate_actions": self.get_pending_candidate_actions(st),
+            "reason": task.get("reason"),
+        }
+
+    def record_deferred_probe_sample(self, st, action, exp_id, st1) -> None:
+        task = self.get_deferred_probe_task(st)
+        if task is None:
+            return
+        action_key = self.get_action_key(action)
+        action_info = task.get("candidate_actions", {}).get(action_key)
+        if action_info is None or action_info.get("status") != "pending":
+            return
+
+        sample_ids = set(action_info.get("sample_exp_ids", []))
+        sample_ids.add(exp_id)
+        action_info["sample_exp_ids"] = sorted(sample_ids)
+        action_info["n_samples"] = len(action_info["sample_exp_ids"])
+
+        outcome_key = self.get_state_key(st1)
+        outcome_hist = action_info.setdefault("outcome_hist", {})
+        if outcome_key not in outcome_hist:
+            outcome_hist[outcome_key] = {"count": 0, "state": st1}
+        outcome_hist[outcome_key]["count"] += 1
+        action_info["updated_at"] = get_timestamp()
+        task["updated_at"] = get_timestamp()
+        log_flush(
+            self.logIO,
+            f"[DEFERRED_PROBE][SAMPLE] state={self.get_state_key(st)} action={action_key} n={action_info['n_samples']}/{action_info.get('target_alpha')}",
+        )
+        self.save_deferred_probe_store()
+
+    def deferred_probe_alpha_reached(self, st, action) -> bool:
+        task = self.get_deferred_probe_task(st)
+        if task is None:
+            return False
+        action_info = task.get("candidate_actions", {}).get(self.get_action_key(action))
+        if action_info is None:
+            return False
+        return action_info.get("n_samples", 0) >= action_info.get("target_alpha", 0)
+
+    def resolve_deferred_probe_action(self, st, action) -> None:
+        task = self.get_deferred_probe_task(st)
+        if task is None:
+            return
+        state_key = self.get_state_key(st)
+        action_key = self.get_action_key(action)
+        action_info = task.get("candidate_actions", {}).get(action_key)
+        if action_info is None or action_info.get("status") != "pending":
+            return
+
+        log_flush(
+            self.logIO,
+            f"[DEFERRED_PROBE][RESOLVE] state={state_key} action={action_key} alpha reached with {action_info.get('n_samples', 0)} samples",
+        )
+        for exp_id in list(action_info.get("source_exp_ids", [])):
+            if self._exp_exist(exp_id) and not self._exp_is_depreciated(exp_id):
+                self._deprecate_experience(exp_id)
+
+        action_info["status"] = "resolved"
+        action_info["resolved_at"] = get_timestamp()
+        task["updated_at"] = get_timestamp()
+
+        has_pending_actions = any(
+            info.get("status") == "pending"
+            for info in task.get("candidate_actions", {}).values()
+        )
+        if not has_pending_actions:
+            task["status"] = "resolved"
+            task["resolved_at"] = get_timestamp()
+            log_flush(self.logIO, f"[DEFERRED_PROBE][CLEAR] state={state_key} fully resolved")
+
+        self.save_deferred_probe_store()

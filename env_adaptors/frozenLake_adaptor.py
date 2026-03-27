@@ -1,7 +1,15 @@
 import sys
 import os
 import random
-import gymnasium as gym
+import numpy as np
+
+if not hasattr(np, "bool8"):
+    np.bool8 = np.bool_
+
+try:
+    import gymnasium as gym
+except ImportError:
+    import gym
 from .base_env_adaptor import BaseEnvAdaptor
 from .adopter_util import frozenlake_goal_positions, choose_format_full_prompt
 from .env_config import frozenlake_config
@@ -16,15 +24,29 @@ class FrozenLakeAdaptor(BaseEnvAdaptor):
         if seed is not None:
             random.seed(seed)
         desc_to_use = desc if desc is not None else frozenlake_config.get('desc')
-        self.env = gym.make(
-            frozenlake_config['id'],
-            desc=desc_to_use,
-            map_name=frozenlake_config['map_name'],
-            is_slippery=frozenlake_config['is_slippery'],
-            success_rate=frozenlake_config['success_rate'],
-            reward_schedule=frozenlake_config['reward_schedule'],
-            max_episode_steps=frozenlake_config['max_episode_steps']
-        )
+        env_kwargs = {
+            "desc": desc_to_use,
+            "map_name": frozenlake_config['map_name'],
+            "is_slippery": frozenlake_config['is_slippery'],
+            "success_rate": frozenlake_config['success_rate'],
+            "reward_schedule": frozenlake_config['reward_schedule'],
+            "max_episode_steps": frozenlake_config['max_episode_steps'],
+        }
+        try:
+            self.env = gym.make(
+                frozenlake_config['id'],
+                **env_kwargs,
+            )
+        except TypeError:
+            fallback_kwargs = {
+                "desc": desc_to_use,
+                "map_name": frozenlake_config['map_name'],
+                "is_slippery": frozenlake_config['is_slippery'],
+            }
+            self.env = gym.make(
+                frozenlake_config['id'],
+                **fallback_kwargs,
+            )
         self.reproduce_method = "action_path"
 
         # change for every exploration
@@ -82,10 +104,13 @@ class FrozenLakeAdaptor(BaseEnvAdaptor):
 
     def consume_step(self, step_metadata):
         pos = step_metadata[0]
-        # self.reward = step_metadata[1]
-        terminated = step_metadata[2]
-        self.terminated = terminated
-        truncated = step_metadata[3]
+        if len(step_metadata) == 5:
+            terminated = step_metadata[2]
+            truncated = step_metadata[3]
+            self.terminated = terminated or truncated
+        else:
+            done = step_metadata[2]
+            self.terminated = done
         # If landed on a goal, override reward by coordinate when provided
         cur_pos = self.get_cur_pos()
         map_data = self._get_map()
@@ -236,7 +261,7 @@ Init new environment:
         return int(matches[0])
 
     # get action prompt
-    def get_action_prompt(self, retrieved_experiences=None):
+    def get_action_prompt(self, retrieved_experiences=None, probe_context=None):
         if retrieved_experiences is None:
             retrieved_experiences = []
         state = self.get_state()
@@ -248,6 +273,7 @@ Init new environment:
             map_rows=self.env.unwrapped.nrow,
             map_cols=self.env.unwrapped.ncol,
             retrieved_experiences=retrieved_experiences,
+            probe_context=probe_context,
         )
         
         # Construct the prompt in Llama3 format

@@ -97,6 +97,7 @@ def build_mountaincar_user_prompt(
     episode_reward: float,
     state: dict,
     retrieved_experiences=None,
+    probe_context: dict | None = None,
 ) -> str:
     """Build MountainCar user prompt content (without model-specific wrappers)."""
     if retrieved_experiences is None:
@@ -121,6 +122,20 @@ Available Actions:
   0 = Push LEFT (accelerate towards left hill)
   1 = NO PUSH (coast with current momentum)
   2 = Push RIGHT (accelerate towards right hill/goal)
+
+"""
+
+    if probe_context:
+        candidate_actions = probe_context.get("candidate_actions", [])
+        user_prompt += f"""
+--- Deferred Verification Mode ---
+This exact state has been marked for delayed verification because prior memory may be stale.
+Historical memory for this state is intentionally hidden.
+Priority verification action: {probe_context.get('target_action')}
+Candidate actions under verification: {candidate_actions}
+Probe progress for the priority action: {probe_context.get('n_samples', 0)}/{probe_context.get('target_alpha')}
+You should prioritize testing the priority verification action.
+If another valid action is clearly better from the current observation, you may choose it instead.
 
 """
 
@@ -179,6 +194,7 @@ def build_webshop_user_prompt(
     action_path,
     retrieved_experiences=None,
     show_failed_result: bool = False,
+    probe_context: dict | None = None,
 ) -> str:
     """Build the user prompt content (without ChatML wrappers).
 
@@ -218,6 +234,20 @@ Available Actions: {available_actions}
         if "buy now" in action_status['clickables']:
             user_prompt += f"""If you think you have meet the requirement, you can click the 'buy now' button to buy the product."""
         user_prompt += f"""You can only click one button at a time."""
+
+    if probe_context:
+        candidate_actions = probe_context.get("candidate_actions", [])
+        user_prompt += f"""
+--- Deferred Verification Mode ---
+This exact state has been marked for delayed verification because prior memory here may be stale.
+Historical memories for this state are intentionally hidden for this decision.
+Priority verification action: {probe_context.get('target_action')}
+Candidate actions under verification: {candidate_actions}
+Probe progress for the priority action: {probe_context.get('n_samples', 0)}/{probe_context.get('target_alpha')}
+For this step, prioritize testing the priority verification action if it is available.
+If another valid action is clearly better from the current observation, you may choose it instead.
+
+"""
 
     # Add current episode's action history to avoid repeating ineffective actions
     if action_path:
@@ -378,6 +408,7 @@ def build_frozenlake_user_prompt(
     map_rows: int,
     map_cols: int,
     retrieved_experiences=None,
+    probe_context: dict | None = None,
 ) -> str:
     """Build FrozenLake user prompt content (without model-specific wrappers)."""
     if retrieved_experiences is None:
@@ -438,6 +469,20 @@ Available Actions: {available_actions}
   1 = Move Down (Row + 1)
   2 = Move Right (Column + 1)
   3 = Move Up (Row - 1)
+
+"""
+
+    if probe_context:
+        candidate_actions = probe_context.get("candidate_actions", [])
+        user_prompt += f"""
+--- Deferred Verification Mode ---
+This exact state has been marked for delayed verification because prior memory may be stale.
+Historical memory for this state is intentionally hidden.
+Priority verification action: {probe_context.get('target_action')}
+Candidate actions under verification: {candidate_actions}
+Probe progress for the priority action: {probe_context.get('n_samples', 0)}/{probe_context.get('target_alpha')}
+You should prioritize testing the priority verification action.
+If another valid action is clearly better from the current observation, you may choose it instead.
 
 """
 

@@ -256,7 +256,7 @@ Actions:
             return int(matches[0])
 
     # get action prompt
-    def get_action_prompt(self, retrieved_experiences=None):
+    def get_action_prompt(self, retrieved_experiences=None, probe_context=None):
         if retrieved_experiences is None:
             retrieved_experiences = []
 
@@ -266,6 +266,7 @@ Actions:
             episode_reward=self.episode_reward,
             state=state,
             retrieved_experiences=retrieved_experiences,
+            probe_context=probe_context,
         )
 
         prompt = self.format_full_prompt(MOUNTAINCAR_SYSTEM_PROMPT, user_prompt)

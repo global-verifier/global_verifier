@@ -1,0 +1,1429 @@
+########################################################
+Start exploring at 2026-03-27_10:33:42
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:30:55.952229_4-4_2', 'reproduce_method': 'action_path', 'action_path': [2], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 2, 'st1': {'cur_pos': [0, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:31:22.754279_4-4_1', 'reproduce_method': 'action_path', 'action_path': [1], 'st': {'cur_pos': [0, 0], 'tile_type': 'S'}, 'action': 1, 'st1': {'cur_pos': [1, 0], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:42.930197_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:33:42
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 12
+[BEFORE] number of deprecated experiences: 132
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 0, groups: []
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 3, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:42.930197_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][MARK] 03-27_10:30:55.952229_4-4_2 - conflict detected, defer to future revisits
+-- Verifying exp: 03-27_10:33:42.930197_4-4_1 ---
+[DEFERRED_PROBE][MARK] 03-27_10:33:42.930197_4-4_1 - conflict detected, defer to future revisits
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 12
+[AFTER] number of deprecated experiences: 132
+########################################################
+Start exploring at 2026-03-27_10:33:42
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=0/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:44.271448_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:33:44
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 13
+[BEFORE] number of deprecated experiences: 132
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:42.930197_4-4_1', '03-27_10:33:44.271448_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 3, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:42.930197_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:42.930197_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:42.930197_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 12
+[AFTER] number of deprecated experiences: 133
+########################################################
+Start exploring at 2026-03-27_10:33:44
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=0/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:45.424517_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:46.677208_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:47.554057_4-4_2-2-1
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [1, 2], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 3
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 3
+Final score: 0
+Action path: [2, 2, 1]
+End exploring at 2026-03-27_10:33:47
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [1, 2], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 15
+[BEFORE] number of deprecated experiences: 133
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 0, groups: []
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:42.930197_4-4_1', '03-27_10:33:45.424517_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:42.930197_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:42.930197_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:33:45.424517_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:45.424517_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 15
+[AFTER] number of deprecated experiences: 133
+########################################################
+Start exploring at 2026-03-27_10:33:47
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=1/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:48.438397_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:33:48
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 16
+[BEFORE] number of deprecated experiences: 133
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:48.438397_4-4_1', '03-27_10:33:42.930197_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:48.438397_4-4_1', '03-27_10:33:45.424517_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:48.438397_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:48.438397_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:33:45.424517_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:45.424517_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 15
+[AFTER] number of deprecated experiences: 134
+########################################################
+Start exploring at 2026-03-27_10:33:48
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=1/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:49.400754_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:33:46.677208_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:50.317775_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:51.238999_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:52.177628_4-4_2-2-2-2
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [0, 4], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 4
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 4
+Final score: 0
+Action path: [2, 2, 2, 2]
+End exploring at 2026-03-27_10:33:52
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [0, 4], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 19
+[BEFORE] number of deprecated experiences: 134
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 2, groups: [{'03-27_10:33:49.400754_4-4_2', '03-27_10:33:45.424517_4-4_2'}, {'03-27_10:33:50.317775_4-4_2-2', '03-27_10:33:46.677208_4-4_2-2'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:49.400754_4-4_2', '03-27_10:33:48.438397_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:48.438397_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:48.438397_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 17
+[AFTER] number of deprecated experiences: 136
+########################################################
+Start exploring at 2026-03-27_10:33:52
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=2/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:52.977736_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:33:52
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 18
+[BEFORE] number of deprecated experiences: 136
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:52.977736_4-4_1', '03-27_10:33:48.438397_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:52.977736_4-4_1', '03-27_10:33:49.400754_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:52.977736_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:52.977736_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 17
+[AFTER] number of deprecated experiences: 137
+########################################################
+Start exploring at 2026-03-27_10:33:52
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=2/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:54.282059_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:33:50.317775_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:55.237866_4-4_2-1
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [1, 1], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 2
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 2
+Final score: 0
+Action path: [2, 1]
+End exploring at 2026-03-27_10:33:55
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [1, 1], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 19
+[BEFORE] number of deprecated experiences: 137
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:49.400754_4-4_2', '03-27_10:33:54.282059_4-4_2'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:52.977736_4-4_1', '03-27_10:33:49.400754_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:52.977736_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:52.977736_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 18
+[AFTER] number of deprecated experiences: 138
+########################################################
+Start exploring at 2026-03-27_10:33:55
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=3/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:57.479848_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:33:57
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 19
+[BEFORE] number of deprecated experiences: 138
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:33:52.977736_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:49.400754_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 18
+[AFTER] number of deprecated experiences: 139
+########################################################
+Start exploring at 2026-03-27_10:33:57
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=3/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:33:58.737968_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:50.317775_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 0.0}, {'id': '03-27_10:33:55.237866_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:00.044174_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:33:51.238999_4-4_2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:00.865560_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:33:52.177628_4-4_2-2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 2], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 4], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:01.644950_4-4_2-2-2-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:02.409751_4-4_2-2-2-1-2
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [1, 4], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 5
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 5
+Final score: 0
+Action path: [2, 2, 2, 1, 2]
+End exploring at 2026-03-27_10:34:02
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [1, 3], 'tile_type': 'F'}, {'cur_pos': [1, 4], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 23
+[BEFORE] number of deprecated experiences: 139
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 3, groups: [{'03-27_10:33:49.400754_4-4_2', '03-27_10:33:58.737968_4-4_2'}, {'03-27_10:34:00.044174_4-4_2-2', '03-27_10:33:50.317775_4-4_2-2'}, {'03-27_10:34:00.865560_4-4_2-2-2', '03-27_10:33:51.238999_4-4_2-2-2'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:49.400754_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 20
+[AFTER] number of deprecated experiences: 142
+########################################################
+Start exploring at 2026-03-27_10:34:02
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=4/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:04.038411_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:34:04
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 21
+[BEFORE] number of deprecated experiences: 142
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:34:04.038411_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:49.400754_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 20
+[AFTER] number of deprecated experiences: 143
+########################################################
+Start exploring at 2026-03-27_10:34:04
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=4/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:04.911689_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:55.237866_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:00.044174_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:06.086681_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:00.865560_4-4_2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:08.588883_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:52.177628_4-4_2-2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 2], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:01.644950_4-4_2-2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:09.774484_4-4_2-2-2-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:02.409751_4-4_2-2-2-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 2], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 4], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 
+- Action is not valid: 
+- New todo action: 1
+- Action is valid after 1 retries
+- Experience stored: 03-27_10:34:11.206655_4-4_2-2-2-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [2, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:11.961790_4-4_2-2-2-1-1-2
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [2, 4], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 6
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 6
+Final score: 0
+Action path: [2, 2, 2, 1, 1, 2]
+End exploring at 2026-03-27_10:34:11
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [1, 3], 'tile_type': 'F'}, {'cur_pos': [2, 3], 'tile_type': 'F'}, {'cur_pos': [2, 4], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 26
+[BEFORE] number of deprecated experiences: 143
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 4, groups: [{'03-27_10:33:49.400754_4-4_2', '03-27_10:34:04.911689_4-4_2'}, {'03-27_10:34:06.086681_4-4_2-2', '03-27_10:34:00.044174_4-4_2-2'}, {'03-27_10:34:00.865560_4-4_2-2-2', '03-27_10:34:08.588883_4-4_2-2-2'}, {'03-27_10:34:01.644950_4-4_2-2-2-1', '03-27_10:34:09.774484_4-4_2-2-2-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:49.400754_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:49.400754_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:49.400754_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 22
+[AFTER] number of deprecated experiences: 147
+########################################################
+Start exploring at 2026-03-27_10:34:12
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=5/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:12.759660_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:55.237866_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:06.086681_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:13.562825_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:00.865560_4-4_2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:14.799049_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:52.177628_4-4_2-2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 2], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:01.644950_4-4_2-2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 
+- Action is not valid: 
+- New todo action: 1
+- Action is valid after 1 retries
+- Experience stored: 03-27_10:34:16.716826_4-4_2-2-2-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:02.409751_4-4_2-2-2-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 2], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:11.206655_4-4_2-2-2-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:17.552039_4-4_2-2-2-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [2, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:11.961790_4-4_2-2-2-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 2], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 4], 'tile_type': 'H'}, 'max_score': 0.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:18.661323_4-4_2-2-2-1-1-1
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [3, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:19.598781_4-4_2-2-2-1-1-1-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [3, 4], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 0, exps: []
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 8
+Final score: 1.0
+Action path: [2, 2, 2, 1, 1, 1, 2, 1]
+End exploring at 2026-03-27_10:34:20
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [1, 3], 'tile_type': 'F'}, {'cur_pos': [2, 3], 'tile_type': 'F'}, {'cur_pos': [3, 3], 'tile_type': 'F'}, {'cur_pos': [3, 4], 'tile_type': 'F'}, {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 30
+[BEFORE] number of deprecated experiences: 147
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 5, groups: [{'03-27_10:34:12.759660_4-4_2', '03-27_10:33:49.400754_4-4_2'}, {'03-27_10:34:00.865560_4-4_2-2-2', '03-27_10:34:14.799049_4-4_2-2-2'}, {'03-27_10:34:16.716826_4-4_2-2-2-1', '03-27_10:34:01.644950_4-4_2-2-2-1'}, {'03-27_10:34:06.086681_4-4_2-2', '03-27_10:34:13.562825_4-4_2-2'}, {'03-27_10:34:11.206655_4-4_2-2-2-1-1', '03-27_10:34:17.552039_4-4_2-2-2-1-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 152
+########################################################
+Start exploring at 2026-03-27_10:34:20
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=5/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:22.172310_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:34:22
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 26
+[BEFORE] number of deprecated experiences: 152
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:34:22.172310_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 153
+########################################################
+Start exploring at 2026-03-27_10:34:22
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=6/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:26.791544_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:34:26
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 26
+[BEFORE] number of deprecated experiences: 153
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:34:26.791544_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 154
+########################################################
+Start exploring at 2026-03-27_10:34:26
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=6/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:28.030272_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:55.237866_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:06.086681_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:29.127887_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:00.865560_4-4_2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:30.091797_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:52.177628_4-4_2-2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 2], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:16.716826_4-4_2-2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 
+- Action is not valid: 
+- New todo action: 1
+- Action is valid after 1 retries
+- Experience stored: 03-27_10:34:31.741592_4-4_2-2-2-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:02.409751_4-4_2-2-2-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 2], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:11.206655_4-4_2-2-2-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:32.848479_4-4_2-2-2-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [2, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:11.961790_4-4_2-2-2-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 2], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:18.661323_4-4_2-2-2-1-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:34.656719_4-4_2-2-2-1-1-1
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [3, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:19.598781_4-4_2-2-2-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1, 2], 'st': {'cur_pos': [3, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 4], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 
+- Action is not valid: 
+- New todo action: 2
+- Action is valid after 1 retries
+- Experience stored: 03-27_10:34:36.744323_4-4_2-2-2-1-1-1-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [3, 4], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1, 2, 1], 'st': {'cur_pos': [3, 4], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:37.832068_4-4_2-2-2-1-1-1-2-1
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 8
+Final score: 1.0
+Action path: [2, 2, 2, 1, 1, 1, 2, 1]
+End exploring at 2026-03-27_10:34:37
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [1, 3], 'tile_type': 'F'}, {'cur_pos': [2, 3], 'tile_type': 'F'}, {'cur_pos': [3, 3], 'tile_type': 'F'}, {'cur_pos': [3, 4], 'tile_type': 'F'}, {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 33
+[BEFORE] number of deprecated experiences: 154
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 8, groups: [{'03-27_10:34:00.865560_4-4_2-2-2', '03-27_10:34:30.091797_4-4_2-2-2'}, {'03-27_10:34:29.127887_4-4_2-2', '03-27_10:34:06.086681_4-4_2-2'}, {'03-27_10:34:11.206655_4-4_2-2-2-1-1', '03-27_10:34:32.848479_4-4_2-2-2-1-1'}, {'03-27_10:34:12.759660_4-4_2', '03-27_10:34:28.030272_4-4_2'}, {'03-27_10:34:31.741592_4-4_2-2-2-1', '03-27_10:34:16.716826_4-4_2-2-2-1'}, {'03-27_10:34:34.656719_4-4_2-2-2-1-1-1', '03-27_10:34:18.661323_4-4_2-2-2-1-1-1'}, {'03-27_10:34:36.744323_4-4_2-2-2-1-1-1-2', '03-27_10:34:19.598781_4-4_2-2-2-1-1-1-2'}, {'03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1', '03-27_10:34:37.832068_4-4_2-2-2-1-1-1-2-1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 162
+########################################################
+Start exploring at 2026-03-27_10:34:37
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=7/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:38.837944_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:55.237866_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:29.127887_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:40.190328_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:00.865560_4-4_2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:41.437341_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:52.177628_4-4_2-2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 2], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:31.741592_4-4_2-2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:42.219314_4-4_2-2-2-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:02.409751_4-4_2-2-2-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 2], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:11.206655_4-4_2-2-2-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:43.502387_4-4_2-2-2-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [2, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:11.961790_4-4_2-2-2-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 2], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:34.656719_4-4_2-2-2-1-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 
+- Action is not valid: 
+- New todo action: 1
+- Action is valid after 1 retries
+- Experience stored: 03-27_10:34:45.534910_4-4_2-2-2-1-1-1
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [3, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:36.744323_4-4_2-2-2-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1, 2], 'st': {'cur_pos': [3, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 4], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:46.756743_4-4_2-2-2-1-1-1-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [3, 4], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1, 2, 1], 'st': {'cur_pos': [3, 4], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:47.625104_4-4_2-2-2-1-1-1-2-1
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 8
+Final score: 1.0
+Action path: [2, 2, 2, 1, 1, 1, 2, 1]
+End exploring at 2026-03-27_10:34:47
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [1, 3], 'tile_type': 'F'}, {'cur_pos': [2, 3], 'tile_type': 'F'}, {'cur_pos': [3, 3], 'tile_type': 'F'}, {'cur_pos': [3, 4], 'tile_type': 'F'}, {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 33
+[BEFORE] number of deprecated experiences: 162
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 8, groups: [{'03-27_10:34:00.865560_4-4_2-2-2', '03-27_10:34:41.437341_4-4_2-2-2'}, {'03-27_10:34:11.206655_4-4_2-2-2-1-1', '03-27_10:34:43.502387_4-4_2-2-2-1-1'}, {'03-27_10:34:12.759660_4-4_2', '03-27_10:34:38.837944_4-4_2'}, {'03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1', '03-27_10:34:47.625104_4-4_2-2-2-1-1-1-2-1'}, {'03-27_10:34:29.127887_4-4_2-2', '03-27_10:34:40.190328_4-4_2-2'}, {'03-27_10:34:31.741592_4-4_2-2-2-1', '03-27_10:34:42.219314_4-4_2-2-2-1'}, {'03-27_10:34:45.534910_4-4_2-2-2-1-1-1', '03-27_10:34:34.656719_4-4_2-2-2-1-1-1'}, {'03-27_10:34:46.756743_4-4_2-2-2-1-1-1-2', '03-27_10:34:36.744323_4-4_2-2-2-1-1-1-2'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 170
+########################################################
+Start exploring at 2026-03-27_10:34:47
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=7/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:49.119341_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:34:49
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 26
+[BEFORE] number of deprecated experiences: 170
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:34:49.119341_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 171
+########################################################
+Start exploring at 2026-03-27_10:34:49
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=8/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:50.225763_4-4_1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:34:50
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 26
+[BEFORE] number of deprecated experiences: 171
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:34:50.225763_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 172
+########################################################
+Start exploring at 2026-03-27_10:34:50
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=2 progress=8/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 2
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 2 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:51.456468_4-4_2
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [0, 1], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:55.237866_4-4_2-1', 'reproduce_method': 'action_path', 'action_path': [2, 1], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 1], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:29.127887_4-4_2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2], 'st': {'cur_pos': [0, 1], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:52.577466_4-4_2-2
+--------------------------------------------------------
+Step 2 / 20
+- Current state: {'cur_pos': [0, 2], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:47.554057_4-4_2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 1], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 2], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:00.865560_4-4_2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2], 'st': {'cur_pos': [0, 2], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 2
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:54.130214_4-4_2-2-2
+--------------------------------------------------------
+Step 3 / 20
+- Current state: {'cur_pos': [0, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:33:52.177628_4-4_2-2-2-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 2], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [0, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:31.741592_4-4_2-2-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1], 'st': {'cur_pos': [0, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:55.138316_4-4_2-2-2-1
+--------------------------------------------------------
+Step 4 / 20
+- Current state: {'cur_pos': [1, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:02.409751_4-4_2-2-2-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 2], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [1, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:11.206655_4-4_2-2-2-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1], 'st': {'cur_pos': [1, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:56.018952_4-4_2-2-2-1-1
+--------------------------------------------------------
+Step 5 / 20
+- Current state: {'cur_pos': [2, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 2, exps: [{'id': '03-27_10:34:11.961790_4-4_2-2-2-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 2], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [2, 4], 'tile_type': 'H'}, 'max_score': 0.0}, {'id': '03-27_10:34:45.534910_4-4_2-2-2-1-1-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1], 'st': {'cur_pos': [2, 3], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [3, 3], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:56.861961_4-4_2-2-2-1-1-1
+--------------------------------------------------------
+Step 6 / 20
+- Current state: {'cur_pos': [3, 3], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:46.756743_4-4_2-2-2-1-1-1-2', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1, 2], 'st': {'cur_pos': [3, 3], 'tile_type': 'F'}, 'action': 2, 'st1': {'cur_pos': [3, 4], 'tile_type': 'F'}, 'max_score': 1.0}]
+- Todo action: 
+- Action is not valid: 
+- New todo action: 2
+- Action is valid after 1 retries
+- Experience stored: 03-27_10:34:58.309532_4-4_2-2-2-1-1-1-2
+--------------------------------------------------------
+Step 7 / 20
+- Current state: {'cur_pos': [3, 4], 'tile_type': 'F'}
+- Action status: [0, 1, 2, 3]
+- Retrieved experience, len: 1, exps: [{'id': '03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1', 'reproduce_method': 'action_path', 'action_path': [2, 2, 2, 1, 1, 1, 2, 1], 'st': {'cur_pos': [3, 4], 'tile_type': 'F'}, 'action': 1, 'st1': {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}, 'max_score': 1.0}]
+- Todo action: 1
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:34:59.249908_4-4_2-2-2-1-1-1-2-1
+--------------------------------------------------------
+Step 8 / 20
+- Current state: {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 8
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 8
+Final score: 1.0
+Action path: [2, 2, 2, 1, 1, 1, 2, 1]
+End exploring at 2026-03-27_10:34:59
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [0, 1], 'tile_type': 'F'}, {'cur_pos': [0, 2], 'tile_type': 'F'}, {'cur_pos': [0, 3], 'tile_type': 'F'}, {'cur_pos': [1, 3], 'tile_type': 'F'}, {'cur_pos': [2, 3], 'tile_type': 'F'}, {'cur_pos': [3, 3], 'tile_type': 'F'}, {'cur_pos': [3, 4], 'tile_type': 'F'}, {'cur_pos': [4, 4], 'tile_type': 'G', 'score': 1.0}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 33
+[BEFORE] number of deprecated experiences: 172
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 8, groups: [{'03-27_10:34:00.865560_4-4_2-2-2', '03-27_10:34:54.130214_4-4_2-2-2'}, {'03-27_10:34:11.206655_4-4_2-2-2-1-1', '03-27_10:34:56.018952_4-4_2-2-2-1-1'}, {'03-27_10:34:12.759660_4-4_2', '03-27_10:34:51.456468_4-4_2'}, {'03-27_10:34:20.924369_4-4_2-2-2-1-1-1-2-1', '03-27_10:34:59.249908_4-4_2-2-2-1-1-1-2-1'}, {'03-27_10:34:29.127887_4-4_2-2', '03-27_10:34:52.577466_4-4_2-2'}, {'03-27_10:34:31.741592_4-4_2-2-2-1', '03-27_10:34:55.138316_4-4_2-2-2-1'}, {'03-27_10:34:45.534910_4-4_2-2-2-1-1-1', '03-27_10:34:56.861961_4-4_2-2-2-1-1-1'}, {'03-27_10:34:46.756743_4-4_2-2-2-1-1-1-2', '03-27_10:34:58.309532_4-4_2-2-2-1-1-1-2'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 4, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2', '03-27_10:31:22.754279_4-4_1']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:33:57.479848_4-4_1 already pending verification
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:31:22.754279_4-4_1 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:31:22.754279_4-4_1 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 25
+[AFTER] number of deprecated experiences: 180
+########################################################
+Start exploring at 2026-03-27_10:34:59
+-----
+Init new environment:
+[ENV] FrozenLake
+[Destinations]: [(4, 4)]
+[Map]:
+SFFFH
+HHHFH
+HHHFH
+HHHFF
+HHHHG
+-----
+--------------------------------------------------------
+Step 0 / 20
+- Current state: {'cur_pos': [0, 0], 'tile_type': 'S'}
+- Action status: [0, 1, 2, 3]
+[DEFERRED_PROBE][VISIT] state={"cur_pos": [0, 0], "tile_type": "S"} target=1 progress=9/10
+[DEFERRED_PROBE][MEMORY_BLOCKED] state={"cur_pos": [0, 0], "tile_type": "S"} blocked_actions=[2, 1] safe_memory_actions=[]
+- Todo action: 1
+[DEFERRED_PROBE][TARGET_ACTION] accepted action 1 from candidate set
+- Action is valid after 0 retries
+- Experience stored: 03-27_10:35:00.255236_4-4_1
+[DEFERRED_PROBE][ALPHA_REACHED] state={"cur_pos": [0, 0], "tile_type": "S"} action=1
+--------------------------------------------------------
+Step 1 / 20
+- Current state: {'cur_pos': [1, 0], 'tile_type': 'H'}
+- Action status: [0, 1, 2, 3]
+- Episode is done at step 1
+Insturction: Destinations: [(4, 4)]; Map: [['S', 'F', 'F', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'H'], ['H', 'H', 'H', 'F', 'F'], ['H', 'H', 'H', 'H', 'G']]
+Step count: 1
+Final score: 0
+Action path: [1]
+End exploring at 2026-03-27_10:35:00
+State trace: [{'cur_pos': [0, 0], 'tile_type': 'S'}, {'cur_pos': [1, 0], 'tile_type': 'H'}]
+########################################################
+[POST-EXPLORE] Running global verifier (refine_experience)
+[BEFORE] number of experiences: 25
+[BEFORE] number of deprecated experiences: 181
+---------------- Remove Redundant Experiences ----------------
+Redundant experience len: 1, groups: [{'03-27_10:33:57.479848_4-4_1', '03-27_10:35:00.255236_4-4_1'}]
+---------------- Finished Remove Redundant Experiences ----------------
+---------------- Resolve Experience Conflict ----------------
+Conflict exp len: 3, ids: ['03-27_10:30:55.952229_4-4_2', '03-27_10:33:57.479848_4-4_1', '03-27_10:34:12.759660_4-4_2']
+-- Verifying exp: 03-27_10:30:55.952229_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:30:55.952229_4-4_2 already pending verification
+-- Verifying exp: 03-27_10:33:57.479848_4-4_1 ---
+[DEFERRED_PROBE][MARK] 03-27_10:33:57.479848_4-4_1 - conflict detected, defer to future revisits
+-- Verifying exp: 03-27_10:34:12.759660_4-4_2 ---
+[DEFERRED_PROBE][SKIP] 03-27_10:34:12.759660_4-4_2 already pending verification
+---------------- Finished Resolve Experience Conflict ----------------
+[AFTER] number of experiences: 24
+[AFTER] number of deprecated experiences: 182

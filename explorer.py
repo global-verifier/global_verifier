@@ -29,6 +29,7 @@ class Explorer:
         enable_confirm_purchase=None,
         correct_index=None,
         session=None,
+        epsilon=None,
         use_api=False,
         use_global_verifier=False,
         ):
@@ -55,6 +56,7 @@ class Explorer:
             enable_confirm_purchase=enable_confirm_purchase,
             correct_index=correct_index,
             session=session,
+            epsilon=epsilon,
             use_global_verifier=use_global_verifier,
         )
 
@@ -78,6 +80,7 @@ class Explorer:
         enable_confirm_purchase=None,
         correct_index=None,
         session=None,
+        epsilon=None,
         use_global_verifier=False,
     ):
         """
@@ -138,6 +141,11 @@ class Explorer:
             if session is not None
             else getattr(self, "session", None)
         )
+        self.epsilon = (
+            epsilon
+            if epsilon is not None
+            else getattr(self, "epsilon", 0.0)
+        )
         self.use_global_verifier = use_global_verifier
         assert use_memory is not None, "use_memory must be provided"
         if use_memory:
@@ -157,6 +165,7 @@ class Explorer:
             adaptor_kwargs["enable_confirm_purchase"] = self.enable_confirm_purchase
             adaptor_kwargs["correct_index"] = self.correct_index
             adaptor_kwargs["session"] = self.session
+            adaptor_kwargs["epsilon"] = self.epsilon
         self.adaptor = load_adaptor(self.env_name, self.model_name, **adaptor_kwargs)
         # 传入 explorer_model 给 backend（voyager backend 需要用它生成总结）
         self.exp_backend = load_exp_backend(
@@ -191,6 +200,24 @@ class Explorer:
         if memory_env not in ["vanilla", "generative", "memorybank", "voyager"]:
             raise ValueError(f"Invalid memory environment: {memory_env}")
         self.backend_env = f"{self.env_name}-{memory_env}"
+
+    def _reset_verification_metrics(self):
+        self.verify_env_steps = 0
+        self.verify_replay_steps = 0
+        self.verify_probe_steps = 0
+        self.verified_trigger_count = 0
+
+    def _record_verification_step(self, step_kind: str):
+        self.verify_env_steps += 1
+        if step_kind == "replay":
+            self.verify_replay_steps += 1
+        elif step_kind == "probe":
+            self.verify_probe_steps += 1
+        else:
+            raise ValueError(f"Unknown verification step kind: {step_kind}")
+
+    def _record_verification_event(self):
+        self.verified_trigger_count += 1
 
     def get_next_action(self, retrieved_experiences: list = None) -> str:
         if retrieved_experiences is None:
@@ -293,23 +320,26 @@ class Explorer:
         if self.exp_backend._exp_is_depreciated(conflict_pair_id[0]) or self.exp_backend._exp_is_depreciated(conflict_pair_id[1]):
             log_flush(self.logIO, f"One of the experiences is deprecated, skipping conflict resolution")
             return
+        self._record_verification_event()
         e0 = self.exp_backend.get_exp_by_id(conflict_pair_id[0])
         e1 = self.exp_backend.get_exp_by_id(conflict_pair_id[1])
         # go to the st status for e0
-        e0_st_success, error_message = self.adaptor.reconstruct_st(e0)
+        e0_st_success, error_message = self.adaptor.reconstruct_st(e0, step_callback=self._record_verification_step)
         e0_st1_success = False
         if not e0_st_success:
             log_flush(self.logIO, f"Error reconstructing st for e0: {error_message}")
         else:
             self.adaptor.step(e0['action'])
+            self._record_verification_step("probe")
             e0_st1_success = self.adaptor.is_same_state(self.adaptor.get_state(), e0['st1'])
         # go to the st status for e1
         e1_st1_success = False
-        e1_st_success, error_message = self.adaptor.reconstruct_st(e1)
+        e1_st_success, error_message = self.adaptor.reconstruct_st(e1, step_callback=self._record_verification_step)
         if not e1_st_success:
             log_flush(self.logIO, f"Error reconstructing st for e1: {error_message}")
         else:
             self.adaptor.step(e1['action'])
+            self._record_verification_step("probe")
             e1_st1_success = self.adaptor.is_same_state(self.adaptor.get_state(), e1['st1'])
         # send result to backend, let it decide
         log_flush(self.logIO, f"- Result: e0_st_success: {e0_st_success}, e0_st1_success: {e0_st1_success}, e1_st_success: {e1_st_success}, e1_st1_success: {e1_st1_success}")
@@ -345,9 +375,10 @@ class Explorer:
             return
         
         exp = self.exp_backend.get_exp_by_id(exp_id)
+        self._record_verification_event()
         
         # Reconstruct to st1 state directly
-        st1_success, error_message = self.adaptor.reconstruct_st1(exp)
+        st1_success, error_message = self.adaptor.reconstruct_st1(exp, step_callback=self._record_verification_step)
         
         if st1_success:
             log_flush(self.logIO, f"[VALID] {exp_id} - st1 reproduced successfully")
@@ -381,6 +412,7 @@ class Explorer:
         try:
             for a in action_path:
                 self.adaptor.step(a)
+                self._record_verification_step("replay")
         except Exception as e:
             log_flush(self.logIO, f"[MDP] Failed to reproduce st for {exp_id}: {e}")
             return False
@@ -397,10 +429,13 @@ class Explorer:
         """
         st1_counts = {}
         for _ in range(self.alpha):
+            self._record_verification_event()
             self.adaptor.initialize_env()
             for a in action_path:
                 self.adaptor.step(a)
+                self._record_verification_step("replay")
             self.adaptor.step(action)
+            self._record_verification_step("probe")
             st1 = self.adaptor.get_state()
             st1_key = self.adaptor.get_state_str(st1) if hasattr(self.adaptor, 'get_state_str') else str(st1)
             if st1_key not in st1_counts:
@@ -485,6 +520,7 @@ class Explorer:
         self.in_process = True
         self.state_trace = []
         self.used_exp_ids.clear()
+        self._reset_verification_metrics()
 
     def explore(self):
         # Reset the exploration state
@@ -549,18 +585,6 @@ class Explorer:
         print(f"########################################################")
 
 
-        # Record to CSV regardless of success or failure
-        self.run_analyzer.record_run(
-            timestamp=end_timestamp,
-            model_name=self.model_name,
-            env_name=self.env_name,
-            instruction=self.adaptor.get_instruction(),
-            action_path=self.adaptor.get_action_path(),
-            step_count=step_count,
-            final_score=score,
-        )
-        self.run_analyzer.save_to_csv()
-
         # Reset in_process before refining (to avoid deadlock)
         self.in_process = False
 
@@ -571,3 +595,30 @@ class Explorer:
         else:
             log_flush(self.logIO, f"[POST-EXPLORE] Running redundancy removal only")
             self.remove_redundant_experiences()
+
+        log_flush(
+            self.logIO,
+            (
+                f"[VERIFY METRICS] epsilon={self.epsilon}, verify_env_steps={self.verify_env_steps}, "
+                f"verify_replay_steps={self.verify_replay_steps}, verify_probe_steps={self.verify_probe_steps}, "
+                f"verified_trigger_count={self.verified_trigger_count}"
+            ),
+        )
+
+        # Record to CSV regardless of success or failure
+        self.run_analyzer.record_run(
+            timestamp=end_timestamp,
+            model_name=self.model_name,
+            env_name=self.env_name,
+            epsilon=self.epsilon,
+            use_global_verifier=self.use_global_verifier,
+            instruction=self.adaptor.get_instruction(),
+            action_path=self.adaptor.get_action_path(),
+            step_count=step_count,
+            final_score=score,
+            verify_env_steps=self.verify_env_steps,
+            verify_replay_steps=self.verify_replay_steps,
+            verify_probe_steps=self.verify_probe_steps,
+            verified_trigger_count=self.verified_trigger_count,
+        )
+        self.run_analyzer.save_to_csv()

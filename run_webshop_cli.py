@@ -75,6 +75,12 @@ def build_argparser() -> argparse.ArgumentParser:
     p.add_argument("--start-timestep", type=int, default=0)
     p.add_argument("--episodes", type=int, default=20, help="Episodes to run.")
     p.add_argument("--output-root", type=str, default=".")
+    p.add_argument(
+        "--epsilon",
+        type=float,
+        default=0.0,
+        help="WebShop state sensitivity epsilon. 0.0 keeps coarse confirm states; larger values retain more hidden option context.",
+    )
     p.add_argument("--cuda-visible-devices", type=str, default=None)
     p.add_argument(
         "--enable-confirm-purchase",
@@ -114,7 +120,8 @@ def main() -> int:
     # 3 = 'e', 5 = 'g', 2 = 'c'
     correct_indices = [3, 5, 2]
 
-    cur_name = f"log_{env_name}_{args.model_name}_{args.memory_env}_{args.use_memory}_{args.use_global_verifier}"
+    epsilon_tag = str(args.epsilon).replace(".", "p")
+    cur_name = f"log_{env_name}_{args.model_name}_{args.memory_env}_{args.use_memory}_{args.use_global_verifier}_eps{epsilon_tag}"
     run_root = os.path.join(args.output_root, cur_name)
     log_dir = os.path.join(run_root, "log")
     backend_log_dir = log_dir
@@ -141,6 +148,7 @@ def main() -> int:
         enable_confirm_purchase=args.enable_confirm_purchase,
         correct_index=correct_indices[0],
         session=session,
+        epsilon=args.epsilon,
         use_api=args.use_api,
         use_global_verifier=args.use_global_verifier,
     )
@@ -167,6 +175,7 @@ def main() -> int:
             enable_confirm_purchase=args.enable_confirm_purchase,
             correct_index=correct_index,
             session=session,
+            epsilon=args.epsilon,
             use_global_verifier=args.use_global_verifier,
         )
 
@@ -196,4 +205,3 @@ if __name__ == "__main__":
 
 # Example:
 # python run_webshop_cli.py --use-memory true --model-name openai-gpt-3.5-turbo-instruct --memory-env glove
-

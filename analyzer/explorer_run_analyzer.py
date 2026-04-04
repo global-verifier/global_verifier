@@ -12,10 +12,16 @@ class ExplorerRunAnalyzer:
             "timestamp",
             "model_name",
             "env_name",
+            "epsilon",
+            "use_global_verifier",
             "instruction",
             "action_path",
             "step_count",
             "final_score",
+            "verify_env_steps",
+            "verify_replay_steps",
+            "verify_probe_steps",
+            "verified_trigger_count",
         ]
         self.df = pd.DataFrame(columns=self.columns)
 
@@ -24,19 +30,31 @@ class ExplorerRunAnalyzer:
         timestamp: str,
         model_name: str,
         env_name: str,
+        epsilon,
+        use_global_verifier,
         instruction: str,
         action_path: list,
         step_count: int,
         final_score,
+        verify_env_steps=0,
+        verify_replay_steps=0,
+        verify_probe_steps=0,
+        verified_trigger_count=0,
     ):
         self.df.loc[len(self.df)] = [
             timestamp,
             model_name,
             env_name,
+            epsilon,
+            use_global_verifier,
             instruction,
             action_path,
             step_count,
             final_score,
+            verify_env_steps,
+            verify_replay_steps,
+            verify_probe_steps,
+            verified_trigger_count,
         ]
 
     def save_to_csv(self):
@@ -55,4 +73,3 @@ class ExplorerRunAnalyzer:
             encoding="utf-8",
         )
         self.df = self.df.iloc[0:0]
-

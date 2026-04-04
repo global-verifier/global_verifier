@@ -47,6 +47,7 @@ def load_adaptor(env_name: str, model_name: str, **kwargs) -> BaseEnvAdaptor:
             enable_confirm_purchase=kwargs.get("enable_confirm_purchase"),
             correct_index=kwargs.get("correct_index"),
             session=kwargs.get("session"),
+            epsilon=kwargs.get("epsilon"),
         )
     elif base_env == "frozenlake":
         from env_adaptors.frozenLake_adaptor import FrozenLakeAdaptor

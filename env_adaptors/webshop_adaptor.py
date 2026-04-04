@@ -1,5 +1,7 @@
 import sys
 import os
+import ast
+import json
 import gym
 from .base_env_adaptor import BaseEnvAdaptor
 from .env_config import webshop_config
@@ -9,6 +11,7 @@ from .adopter_util import (
 )
 import re
 import random
+import urllib.parse
 from utils import get_timestamp_ms
 from .adaptor_prompt_factory import build_webshop_user_prompt, WEBSHOP_SYSTEM_PROMPT
 
@@ -24,11 +27,14 @@ SID_PLACEHOLDER = '<session_id>'
 QUERY_PLACEHOLDER = '<query>'
 
 class WebshopAdaptor(BaseEnvAdaptor):
-    def __init__(self, env_name, model_name, enable_confirm_purchase=None, correct_index=1, session=None):
+    def __init__(self, env_name, model_name, enable_confirm_purchase=None, correct_index=1, session=None, epsilon=0.0):
         super().__init__(env_name, model_name)
         seed = webshop_config.get('random_seed')
         if seed is not None:
             random.seed(seed)
+        self.epsilon = float(0.0 if epsilon is None else epsilon)
+        if not 0.0 <= self.epsilon <= 1.0:
+            raise ValueError(f"epsilon must be between 0.0 and 1.0, got {self.epsilon}")
         # choose the format_full_xxx_prompt function
         self.format_full_prompt = choose_format_full_prompt(model_name)
 
@@ -67,6 +73,7 @@ class WebshopAdaptor(BaseEnvAdaptor):
         return f"""-----
 Init new environment:
 [ENV] Webshop
+[EPSILON]: {self.epsilon}
 [URL ID]: {self.url_id}
 [INSTRUCTION]: {self.instruction}
 -----"""
@@ -79,6 +86,8 @@ Init new environment:
         # get clean url - normalize it by replacing session_id and search query
         full_url = self.env.state['url']
         clean_url = self._normalize_url_query(full_url, self.url_id)
+        clean_url = self._canonicalize_known_url_segments(clean_url)
+        clean_url = self._augment_confirm_purchase_url(clean_url)
         state['url'] = clean_url
 
         # get the html
@@ -89,6 +98,104 @@ Init new environment:
         # TODO: whether to put available actions to the state
         
         return state
+
+    def _safe_parse_mapping(self, raw_text):
+        """Parse option payloads that may be JSON, Python dict strings, or URL-encoded."""
+        if raw_text is None:
+            return None
+
+        decoded = urllib.parse.unquote(str(raw_text))
+        for candidate in (decoded, decoded.replace("'", '"')):
+            try:
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict):
+                    return {str(k): str(v) for k, v in parsed.items()}
+            except Exception:
+                pass
+
+        try:
+            parsed = ast.literal_eval(decoded)
+            if isinstance(parsed, dict):
+                return {str(k): str(v) for k, v in parsed.items()}
+        except Exception:
+            return None
+
+        return None
+
+    def _canonicalize_mapping(self, mapping):
+        if not mapping:
+            return "{}"
+        normalized = {str(k): str(mapping[k]) for k in sorted(mapping)}
+        return json.dumps(normalized, ensure_ascii=False, sort_keys=True)
+
+    def _canonicalize_known_url_segments(self, url):
+        """
+        Canonicalize option-bearing URL segments so equivalent selections map to the same state.
+        """
+        parts = url.split('/')
+        if len(parts) < 4:
+            return url
+
+        page_type = parts[3]
+        option_segment_idx = None
+        if page_type in ("item_page", "item_sub_page") and len(parts) > 8:
+            option_segment_idx = len(parts) - 1
+        elif page_type == "done" and len(parts) > 6:
+            option_segment_idx = 6
+
+        if option_segment_idx is None:
+            return url
+
+        mapping = self._safe_parse_mapping(parts[option_segment_idx])
+        if mapping is None:
+            return url
+        parts[option_segment_idx] = self._canonicalize_mapping(mapping)
+        return '/'.join(parts)
+
+    def _extract_item_context_from_state(self, state):
+        """
+        Extract product and selected options from the previous item page state.
+        """
+        if not state:
+            return None, {}
+        state_url = state.get("url", "")
+        parts = state_url.split('/')
+        if len(parts) < 9 or parts[3] != "item_page":
+            return None, {}
+
+        product_id = parts[5]
+        options = self._safe_parse_mapping(parts[8]) or {}
+        return product_id, options
+
+    def _select_option_context(self, options):
+        if not options or self.epsilon <= 0.0:
+            return {}
+
+        sorted_keys = sorted(options)
+        keep_count = int(len(sorted_keys) * self.epsilon + 1e-9)
+        keep_count = max(0, min(len(sorted_keys), keep_count))
+        selected_keys = sorted_keys[:keep_count]
+        return {key: options[key] for key in selected_keys}
+
+    def _augment_confirm_purchase_url(self, url):
+        """
+        Attach context from the preceding item page to confirm_purchase states.
+
+        epsilon controls how much of the selected option context is retained:
+        - 0.0 keeps the current coarse confirm state
+        - larger values retain more option context, using a deterministic prefix of sorted keys
+        """
+        parts = url.split('/')
+        if len(parts) < 5 or parts[3] != "confirm_purchase" or self.epsilon <= 0.0:
+            return url
+
+        product_id, options = self._extract_item_context_from_state(self.st)
+        if product_id is None:
+            return url
+
+        option_context = self._select_option_context(options)
+        option_context_str = self._canonicalize_mapping(option_context)
+        return f"{url}/ctx/{product_id}/{option_context_str}"
     
     def _normalize_url_query(self, url, url_id):
         """
@@ -99,7 +206,7 @@ Init new environment:
         URL patterns:
         - search_results: http://host/search_results/<session_id>/<search_query>/<page_num>
         - item_page: http://host/item_page/<session_id>/<product_id>/<search_query>/<page_num>/<options>
-        - confirm_purchase: http://host/confirm_purchase/<session_id>/<product_id>/<search_query>/<page_num>/<options>
+        - confirm_purchase: http://host/confirm_purchase/<session_id>
         - item_sub_page: http://host/item_sub_page/<session_id>/<product_id>/<search_query>/<page_num>/<sub_page>/<options>
         """
         # Step 1: Replace session_id with placeholder

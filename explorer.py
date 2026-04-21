@@ -1,4 +1,5 @@
 import os
+import copy
 
 from analyzer.explorer_run_analyzer import ExplorerRunAnalyzer
 from plugin_loader import load_explorer_model, load_adaptor, load_exp_backend
@@ -31,7 +32,18 @@ class Explorer:
         session=None,
         use_api=False,
         use_global_verifier=False,
+        memory_context: str = None,
+        num_full_trajs: int = None,
+        fixed_full_traj_per_episode: bool = None,
+        save_prompt_examples: bool = None,
+        experiment_phase: str = None,
         ):
+        self.source_success_trajectories = []
+        self.current_episode_full_trajs = []
+        self.stale_transition_keys = set()
+        self.verified_transition_updates = {}
+        self.saved_prompt_tags = set()
+
         # Add plug in
         self.explorer_model = load_explorer_model(model_name or explorer_settings["model_name"], use_api=use_api)
         self.init_after_model(
@@ -56,6 +68,11 @@ class Explorer:
             correct_index=correct_index,
             session=session,
             use_global_verifier=use_global_verifier,
+            memory_context=memory_context,
+            num_full_trajs=num_full_trajs,
+            fixed_full_traj_per_episode=fixed_full_traj_per_episode,
+            save_prompt_examples=save_prompt_examples,
+            experiment_phase=experiment_phase,
         )
 
     def init_after_model(
@@ -79,6 +96,11 @@ class Explorer:
         correct_index=None,
         session=None,
         use_global_verifier=False,
+        memory_context=None,
+        num_full_trajs=None,
+        fixed_full_traj_per_episode=None,
+        save_prompt_examples=None,
+        experiment_phase=None,
     ):
         """
         Finish initialization steps that do not require reloading the explorer_model.
@@ -139,6 +161,37 @@ class Explorer:
             else getattr(self, "session", None)
         )
         self.use_global_verifier = use_global_verifier
+        self.memory_context = (
+            memory_context
+            if memory_context is not None
+            else getattr(self, "memory_context", explorer_settings.get("memory_context", "state_matched"))
+        )
+        if self.memory_context not in {"state_matched", "full_traj_static"}:
+            raise ValueError(f"Invalid memory context: {self.memory_context}")
+        self.num_full_trajs = (
+            num_full_trajs
+            if num_full_trajs is not None
+            else getattr(self, "num_full_trajs", explorer_settings.get("num_full_trajs", 1))
+        )
+        self.fixed_full_traj_per_episode = (
+            fixed_full_traj_per_episode
+            if fixed_full_traj_per_episode is not None
+            else getattr(
+                self,
+                "fixed_full_traj_per_episode",
+                explorer_settings.get("fixed_full_traj_per_episode", True),
+            )
+        )
+        self.save_prompt_examples = (
+            save_prompt_examples
+            if save_prompt_examples is not None
+            else getattr(self, "save_prompt_examples", explorer_settings.get("save_prompt_examples", True))
+        )
+        self.experiment_phase = (
+            experiment_phase
+            if experiment_phase is not None
+            else getattr(self, "experiment_phase", "unknown")
+        )
         assert use_memory is not None, "use_memory must be provided"
         if use_memory:
             self.use_experience = True
@@ -180,23 +233,183 @@ class Explorer:
 
         # Add the state recorders
         self.state_trace = None
+        self.episode_transitions = None
 
         # Add explorer status
         self.used_exp_ids = set()
         self.in_process = False
         self.conflict_soultion = explorer_settings["conflict_soultion"]
         self.alpha = explorer_settings["alpha"]
+        self.probe_steps_this_episode = 0
+        self.total_probe_steps = getattr(self, "total_probe_steps", 0)
 
     def process_memory_env(self, memory_env: str):
         if memory_env not in ["vanilla", "generative", "memorybank", "voyager"]:
             raise ValueError(f"Invalid memory environment: {memory_env}")
         self.backend_env = f"{self.env_name}-{memory_env}"
 
-    def get_next_action(self, retrieved_experiences: list = None) -> str:
+    def _transition_key(self, st, action) -> str:
+        state_str = self.adaptor.get_state_str(st) if hasattr(self.adaptor, "get_state_str") else str(st)
+        return f"{state_str}::{action}"
+
+    def _is_full_traj_context_active(self) -> bool:
+        # Source phase is used to collect source trajectories; drift phases consume fixed trajectories.
+        return self.memory_context == "full_traj_static" and self.experiment_phase != "source"
+
+    def _collect_source_success_trajectory(self, score, step_count):
+        if self.env_name != "webshop":
+            return
+        if self.experiment_phase != "source":
+            return
+        if not self._is_episode_success(score):
+            return
+        if not self.episode_transitions:
+            return
+
+        steps = []
+        for idx, exp in enumerate(self.episode_transitions, 1):
+            step_entry = {
+                "step_index": idx,
+                "st": copy.deepcopy(exp.get("st")),
+                "action": exp.get("action"),
+                "st1": copy.deepcopy(exp.get("st1")),
+                "transition_key": self._transition_key(exp.get("st"), exp.get("action")),
+            }
+            steps.append(step_entry)
+
+        traj = {
+            "trajectory_id": f"traj_{get_timestamp_ms()}_{len(self.source_success_trajectories)}",
+            "steps": steps,
+            "final_score": score,
+            "success": True,
+            "step_count": step_count,
+            "instruction": self.adaptor.get_instruction(),
+            "correct_index": self.correct_index,
+        }
+        self.source_success_trajectories.append(traj)
+        log_flush(
+            self.logIO,
+            f"[FULL_TRAJ] Collected source successful trajectory: {traj['trajectory_id']}, "
+            f"steps={len(steps)}, total_source_success_trajs={len(self.source_success_trajectories)}",
+        )
+
+    def _is_episode_success(self, score) -> bool:
+        if self.env_name == "webshop":
+            return score == 1.0
+        return is_success_trail(score)
+
+    def _select_full_trajectories_for_episode(self):
+        self.current_episode_full_trajs = []
+        if not self._is_full_traj_context_active():
+            return
+        if not self.source_success_trajectories:
+            log_flush(self.logIO, "[FULL_TRAJ] No source trajectories available yet, falling back to empty context.")
+            return
+
+        ranked = sorted(
+            self.source_success_trajectories,
+            key=lambda t: (
+                -(t.get("final_score") or 0),
+                t.get("step_count") or 10**9,
+                t.get("trajectory_id") or "",
+            ),
+        )
+        self.current_episode_full_trajs = ranked[: max(1, int(self.num_full_trajs))]
+        log_flush(
+            self.logIO,
+            f"[FULL_TRAJ] Selected {len(self.current_episode_full_trajs)} source trajectories "
+            f"for this episode: {[t['trajectory_id'] for t in self.current_episode_full_trajs]}",
+        )
+
+    def _render_full_trajectory_context(self) -> str:
+        if not self.current_episode_full_trajs:
+            return ""
+
+        rendered_lines = []
+        for traj_idx, traj in enumerate(self.current_episode_full_trajs, 1):
+            rendered_lines.append(f"Trajectory {traj_idx} (id={traj.get('trajectory_id')}):")
+            rendered_lines.append(f"Task instruction: {traj.get('instruction')}")
+            for step in traj.get("steps", []):
+                st = step.get("st") or {}
+                st1 = step.get("st1") or {}
+                key = step.get("transition_key")
+                stale = key in self.stale_transition_keys if key is not None else False
+
+                step_header = f"Step {step.get('step_index')}:"
+                if stale and self.use_global_verifier:
+                    step_header += " [STALE / DO NOT RELY ON THIS STEP]"
+                rendered_lines.append(step_header)
+                rendered_lines.append(f"Observation/State: {st}")
+                rendered_lines.append(f"Action: {step.get('action')}")
+                rendered_lines.append(f"Outcome/Next state: {st1}")
+
+                if stale and self.use_global_verifier:
+                    update = self.verified_transition_updates.get(key)
+                    if update is not None:
+                        rendered_lines.append(f"Verified current outcome: {update.get('st1')}")
+                    rendered_lines.append("Correction: prefer verified current memory over this old trajectory step.")
+                rendered_lines.append("")
+
+            rendered_lines.append(
+                f"Final outcome: {'success' if traj.get('success') else 'failure'} / score={traj.get('final_score')}"
+            )
+            rendered_lines.append("")
+        return "\n".join(rendered_lines).strip()
+
+    def _update_stale_transition_index(self, newly_deprecated_ids):
+        if not newly_deprecated_ids:
+            return
+        for exp_id in newly_deprecated_ids:
+            exp = self.exp_backend.depreiciate_exp_store.get(exp_id)
+            if exp is None:
+                continue
+            key = self._transition_key(exp.get("st"), exp.get("action"))
+            self.stale_transition_keys.add(key)
+
+            # If there is still an active experience for the same transition key, use it as correction.
+            replacement = None
+            for active_exp in self.exp_backend.exp_store.values():
+                active_key = self._transition_key(active_exp.get("st"), active_exp.get("action"))
+                if active_key == key:
+                    replacement = active_exp
+                    break
+            if replacement is not None:
+                self.verified_transition_updates[key] = {
+                    "action": replacement.get("action"),
+                    "st1": copy.deepcopy(replacement.get("st1")),
+                }
+
+    def _maybe_save_prompt_example(self, prompt: str):
+        if not self.save_prompt_examples:
+            return
+        tag = None
+        if self.memory_context == "state_matched" and not self.use_global_verifier:
+            tag = "state_matched_memory"
+        elif self.memory_context == "full_traj_static" and not self.use_global_verifier:
+            tag = "fulltraj_static"
+        elif (
+            self.memory_context == "full_traj_static"
+            and self.use_global_verifier
+            and len(self.stale_transition_keys) > 0
+        ):
+            tag = "fulltraj_static_glove_corrected"
+        if tag is None or tag in self.saved_prompt_tags:
+            return
+        path = os.path.join(self.log_dir, f"prompt_example_{tag}.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(prompt)
+        self.saved_prompt_tags.add(tag)
+        log_flush(self.logIO, f"[PROMPT_EXAMPLE] Saved prompt example: {path}")
+
+    def get_next_action(self, retrieved_experiences: list = None, full_trajectory_context: str = None) -> str:
         if retrieved_experiences is None:
             retrieved_experiences = []
-        get_action_prompt = self.adaptor.get_action_prompt(retrieved_experiences)
+        get_action_prompt = self.adaptor.get_action_prompt(
+            retrieved_experiences=retrieved_experiences,
+            full_trajectory_context=full_trajectory_context,
+        )
         log_flush(self.promptLogIO, f"Action prompt: [{get_timestamp()}] - {get_action_prompt}")
+        self._maybe_save_prompt_example(get_action_prompt)
         raw_action = self.explorer_model.get_next_action(get_action_prompt)
         formatted_action = self.adaptor.format_action(raw_action)
         return formatted_action
@@ -205,6 +418,7 @@ class Explorer:
         """Record the current step's experience to the backend."""
         new_exp = self.adaptor.get_experience()
         self.exp_backend.store_experience(new_exp)
+        self.episode_transitions.append(copy.deepcopy(new_exp))
         log_flush(self.logIO, f"- Experience stored: {new_exp['id']}")
 
     def execute_step(self) -> bool:
@@ -231,16 +445,31 @@ class Explorer:
         
         # Retrieve experience
         retrieved_experiences = []
-        if self.use_experience:
+        full_trajectory_context = ""
+        use_local_state_memory_for_action = not self._is_full_traj_context_active()
+
+        if self.use_experience and use_local_state_memory_for_action:
             retrieved_experiences = self.exp_backend.retrieve_experience(cur_state)
             print(f"Retrieved {len(retrieved_experiences)} experiences: {retrieved_experiences}")
             log_flush(self.logIO, f"- Retrieved experience, len: {len(retrieved_experiences)}, exps: {retrieved_experiences}")
             self.used_exp_ids.update(extract_exp_ids(retrieved_experiences))
+        elif self.use_experience and not use_local_state_memory_for_action:
+            full_trajectory_context = self._render_full_trajectory_context()
+            if full_trajectory_context:
+                log_flush(
+                    self.logIO,
+                    f"- Using full trajectory static context with {len(self.current_episode_full_trajs)} trajectory(ies)",
+                )
+            else:
+                log_flush(self.logIO, "- Full trajectory context mode active but no trajectory is currently selected")
         else:
             log_flush(self.logIO, f"- Experience retrieval disabled (use_experience=False), using empty experience list")
         
         # Get and validate action (pass retrieved experiences to the prompt if enabled)
-        todo_action = self.get_next_action(retrieved_experiences)
+        todo_action = self.get_next_action(
+            retrieved_experiences=retrieved_experiences,
+            full_trajectory_context=full_trajectory_context,
+        )
         log_flush(self.logIO, f"- Todo action: {todo_action}")
         action_valid = False
         
@@ -252,7 +481,10 @@ class Explorer:
             # Not valid, re-inference and get new action
             print(f"   - Action is not valid: {todo_action}")
             log_flush(self.logIO, f"- Action is not valid: {todo_action}")
-            todo_action = self.get_next_action(retrieved_experiences)
+            todo_action = self.get_next_action(
+                retrieved_experiences=retrieved_experiences,
+                full_trajectory_context=full_trajectory_context,
+            )
             print(f"   - new todo action: {todo_action}")
             log_flush(self.logIO, f"- New todo action: {todo_action}")
         
@@ -295,6 +527,10 @@ class Explorer:
             return
         e0 = self.exp_backend.get_exp_by_id(conflict_pair_id[0])
         e1 = self.exp_backend.get_exp_by_id(conflict_pair_id[1])
+        e0_probe = len(e0.get("action_path", []))
+        e1_probe = len(e1.get("action_path", []))
+        self.probe_steps_this_episode += (e0_probe + e1_probe)
+        self.total_probe_steps += (e0_probe + e1_probe)
         # go to the st status for e0
         e0_st_success, error_message = self.adaptor.reconstruct_st(e0)
         e0_st1_success = False
@@ -345,6 +581,8 @@ class Explorer:
             return
         
         exp = self.exp_backend.get_exp_by_id(exp_id)
+        self.probe_steps_this_episode += len(exp.get("action_path", []))
+        self.total_probe_steps += len(exp.get("action_path", []))
         
         # Reconstruct to st1 state directly
         st1_success, error_message = self.adaptor.reconstruct_st1(exp)
@@ -395,6 +633,9 @@ class Explorer:
         Run action alpha times to collect st1 distribution.
         Returns dict: state_str -> (st1, count)
         """
+        per_probe_steps = len(action_path) + 1
+        self.probe_steps_this_episode += self.alpha * per_probe_steps
+        self.total_probe_steps += self.alpha * per_probe_steps
         st1_counts = {}
         for _ in range(self.alpha):
             self.adaptor.initialize_env()
@@ -484,7 +725,11 @@ class Explorer:
         """Reset the exploration state for a new episode."""
         self.in_process = True
         self.state_trace = []
+        self.episode_transitions = []
+        self.probe_steps_this_episode = 0
         self.used_exp_ids.clear()
+        if self.fixed_full_traj_per_episode:
+            self._select_full_trajectories_for_episode()
 
     def explore(self):
         # Reset the exploration state
@@ -531,9 +776,12 @@ class Explorer:
                 self.exp_backend.finish_explore_trail(exp_ids=exp_ids_list)
                 log_flush(self.logIO, f"- Success trail! Updated timestamps for {len(exp_ids_list)} experiences")
 
+        self._collect_source_success_trajectory(score=score, step_count=step_count)
+
         log_flush(self.logIO, f"Insturction: {self.adaptor.get_instruction()}")
         log_flush(self.logIO, f"Step count: {step_count}")
         log_flush(self.logIO, f"Final score: {score}")
+        log_flush(self.logIO, f"Probe steps in this episode: {self.probe_steps_this_episode}")
         log_flush(self.logIO, f"Action path: {self.adaptor.get_action_path()}")
         end_timestamp = get_timestamp()
         log_flush(self.logIO, f"End exploring at {end_timestamp}")
@@ -543,6 +791,7 @@ class Explorer:
         print(f"Insturction: {self.adaptor.get_instruction()}")
         print(f"Step count: {step_count}")
         print(f"Final score: {score}")
+        print(f"Probe steps: {self.probe_steps_this_episode}")
         print(f"Action path: {self.adaptor.get_action_path()}")
         print(f"End exploring at {end_timestamp}")
         print(f"State trace: {self.state_trace}")
@@ -558,6 +807,11 @@ class Explorer:
             action_path=self.adaptor.get_action_path(),
             step_count=step_count,
             final_score=score,
+            probe_steps=self.probe_steps_this_episode,
+            memory_context=self.memory_context,
+            use_global_verifier=self.use_global_verifier,
+            experiment_phase=self.experiment_phase,
+            correct_index=self.correct_index,
         )
         self.run_analyzer.save_to_csv()
 
@@ -567,7 +821,16 @@ class Explorer:
         # Refine experiences after each exploration
         if self.use_global_verifier:
             log_flush(self.logIO, f"[POST-EXPLORE] Running global verifier (refine_experience)")
+            deprecated_before = set(self.exp_backend.depreiciate_exp_store.keys())
             self.refine_experience()
+            deprecated_after = set(self.exp_backend.depreiciate_exp_store.keys())
+            newly_deprecated_ids = deprecated_after - deprecated_before
+            self._update_stale_transition_index(newly_deprecated_ids)
+            if newly_deprecated_ids:
+                log_flush(
+                    self.logIO,
+                    f"[FULL_TRAJ] Updated stale transition index from {len(newly_deprecated_ids)} newly deprecated experience(s).",
+                )
         else:
             log_flush(self.logIO, f"[POST-EXPLORE] Running redundancy removal only")
             self.remove_redundant_experiences()

@@ -9,6 +9,11 @@ explorer_settings = {
     "save_experience": True,  # Whether to save new experiences to storage
     "use_global_verifier": False,  # Whether to use global verifier (refine_experience) after each explore
     "conflict_soultion": "st", # "st" or "conflict"
+    # Memory context ablation
+    "memory_context": "state_matched",  # "state_matched" or "full_traj_static"
+    "num_full_trajs": 1,
+    "fixed_full_traj_per_episode": True,
+    "save_prompt_examples": True,
     # Plug-in settings
     "model_name": "llama3.1",
     "env_name": "frozenlake",  # Change env

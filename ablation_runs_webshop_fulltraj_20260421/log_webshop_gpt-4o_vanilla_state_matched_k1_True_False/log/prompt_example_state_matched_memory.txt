@@ -1,0 +1,23 @@
+You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/<session_id>
+
+Current Webpage Display Text: WebShop Search
+
+Available Actions: [search]
+
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"

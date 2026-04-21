@@ -208,7 +208,7 @@ Init new environment:
             action = action + ']'
         return action
 
-    def get_action_prompt(self, retrieved_experiences=None):
+    def get_action_prompt(self, retrieved_experiences=None, full_trajectory_context=None):
         """生成用于LLM获取下一个action的prompt"""
         if retrieved_experiences is None:
             retrieved_experiences = []
@@ -218,6 +218,7 @@ Init new environment:
             action_status=self.get_available_actions(),
             action_path=self.get_action_path(),
             retrieved_experiences=retrieved_experiences,
+            full_trajectory_context=full_trajectory_context,
         )
         prompt = self.format_full_prompt(WEBSHOP_SYSTEM_PROMPT, user_prompt)
         return prompt

@@ -89,6 +89,31 @@ def build_argparser() -> argparse.ArgumentParser:
         default=True,
         help="Whether to use API model backend when loading the explorer model.",
     )
+    p.add_argument(
+        "--memory-context",
+        type=str,
+        default="state_matched",
+        choices=["state_matched", "full_traj_static"],
+        help="Action-generation memory context mode.",
+    )
+    p.add_argument(
+        "--num-full-trajs",
+        type=int,
+        default=1,
+        help="Number of source successful trajectories to inject in full_traj_static mode.",
+    )
+    p.add_argument(
+        "--fixed-full-traj-per-episode",
+        type=str2bool,
+        default=True,
+        help="Whether to keep selected source trajectories fixed for the whole episode.",
+    )
+    p.add_argument(
+        "--save-prompt-examples",
+        type=str2bool,
+        default=True,
+        help="Whether to save representative prompt examples for ablation reporting.",
+    )
     return p
 
 
@@ -114,7 +139,10 @@ def main() -> int:
     # 3 = 'e', 5 = 'g', 2 = 'c'
     correct_indices = [3, 5, 2]
 
-    cur_name = f"log_{env_name}_{args.model_name}_{args.memory_env}_{args.use_memory}_{args.use_global_verifier}"
+    cur_name = (
+        f"log_{env_name}_{args.model_name}_{args.memory_env}_"
+        f"{args.memory_context}_k{args.num_full_trajs}_{args.use_memory}_{args.use_global_verifier}"
+    )
     run_root = os.path.join(args.output_root, cur_name)
     log_dir = os.path.join(run_root, "log")
     backend_log_dir = log_dir
@@ -143,6 +171,11 @@ def main() -> int:
         session=session,
         use_api=args.use_api,
         use_global_verifier=args.use_global_verifier,
+        memory_context=args.memory_context,
+        num_full_trajs=args.num_full_trajs,
+        fixed_full_traj_per_episode=args.fixed_full_traj_per_episode,
+        save_prompt_examples=args.save_prompt_examples,
+        experiment_phase="source",
     )
 
     for idx, correct_index in enumerate(correct_indices):
@@ -151,6 +184,13 @@ def main() -> int:
         status = e.exp_backend.export_status()
         if status is not None:
             ts = status.get("mb_current_timestep", ts)
+        if idx == 0:
+            phase = "source"
+        elif idx == 1:
+            phase = "drift_i"
+        else:
+            phase = "drift_ii"
+
         e.init_after_model(
             model_name=args.model_name,
             env_name=env_name,
@@ -168,6 +208,11 @@ def main() -> int:
             correct_index=correct_index,
             session=session,
             use_global_verifier=args.use_global_verifier,
+            memory_context=args.memory_context,
+            num_full_trajs=args.num_full_trajs,
+            fixed_full_traj_per_episode=args.fixed_full_traj_per_episode,
+            save_prompt_examples=args.save_prompt_examples,
+            experiment_phase=phase,
         )
 
         for i in range(args.episodes):
@@ -196,4 +241,3 @@ if __name__ == "__main__":
 
 # Example:
 # python run_webshop_cli.py --use-memory true --model-name openai-gpt-3.5-turbo-instruct --memory-env glove
-

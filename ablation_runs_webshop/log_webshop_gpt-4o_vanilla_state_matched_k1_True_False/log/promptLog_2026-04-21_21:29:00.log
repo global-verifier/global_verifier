@@ -1,0 +1,409 @@
+Action prompt: [2026-04-21_21:29:00] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/<session_id>
+
+Current Webpage Display Text: WebShop Search
+
+Available Actions: [search]
+
+
+--- Historical Experience from Similar States ---
+You have visited this state before. Here are 2 previous experience(s):
+
+Experience 1:
+  Action taken: search[x-large red women faux fur lined winter warm jacket coat price below 90 dollars]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'search[x-large red women faux fur lined winter warm jacket coat price below 90 dollars]'.
+Experience 2:
+  Action taken: search[x-large red faux fur lined women winter jacket coat under 90 dollars]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'search[x-large red faux fur lined women winter jacket coat under 90 dollars]'.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:02] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+
+Current Webpage Display Text: Back to Search Page 1 (Total results: 50) Next > B09KP78G37 Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat $47.41 to $59.07 B07ZXBGDXF Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket $21.49 to $24.99 B09MSZ4VS8 Goldweather Women Winter Leggings Printed Warm Fleece Lined Yoga Pants Trousers Thermal High Waist Thicken Cashmere Tights (Navy, L) $20.99 B09GLVMLMS Anniou Electric Heated Jacket Adjustable Temp USB Heated Coat Winter Hooded Jacket Men Women $64.99 to $114.99 B09C8YNWWB Clarks Womens Suede Leather Slipper with Gore and Bungee JMH2213 - Warm Plush Faux Fur Lining - Indoor Outdoor House Slippers For Women $44.95 B09S3BN15C Mens Linen Shirt,Men's Striped Shirts Casual Short Sleeve Button Down Shirts Regular Fit Hawaiian Shirts Beach Tees Tops $3.78 to $11.38 B000J3HZXS Laguna Floating Planting Bag, Aquatic Pond Planter $19.99 B07DKGJR74 Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater $20.66 to $29.2 B098XT346Y Fjackets Real Lambskin Sherpa Jacket - Mens Leather Jacket $187.0 to $219.0 B0957XW92M Giantex Faux Fur Vanity Stool Chair, Round Footstool Ottoman with Metal Legs for Living Room, Fluffy Chair with Furry Padded Seat, Makeup Stool for Bedroom, Decorative Furniture Footrest White $52.99
+
+Available Actions: [click]
+
+Clickables: ['back to search', 'next >', 'b09kp78g37', 'b07zxbgdxf', 'b09msz4vs8', 'b09glvmlms', 'b09c8ynwwb', 'b09s3bn15c', 'b000j3hzxs', 'b07dkgjr74', 'b098xt346y', 'b0957xw92m']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+
+--- Historical Experience from Similar States ---
+You have visited this state before. Here are 1 previous experience(s):
+
+Experience 1:
+  Action taken: click[b09kp78g37]
+  Result URL: http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{}
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'click[b09kp78g37]'.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:03] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/2
+
+Current Webpage Display Text: Back to Search Page 2 (Total results: 50) < Prev Next > B09QQP3356 HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops $10.99 B09M63B87V YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings $10.71 to $18.34 B08Q43LJKJ Womens Winter Plus Velvet Thick Lamb Velvet Leggings Trousers High-Waisted Leggings Warm Pants $19.43 to $22.31 B09QCVCYVY Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets $6.82 B08DXL22JN Cicy Bell Womens Casual Blazers Open Front Long Sleeve Work Office Jackets Blazer $48.99 B09NTCCVGX Ottoman Footstools Folding Storage Box with Lid, Large Storage Seat Faux Leather Footstool Toy Storage Box, Yellow, 40x40x40cm (Color : Yellow, Size : 40X40X40cm) $149.97 B09PLBDCBY Lingerie for Women Faux Leather Teddy Bodysuit Halter Tops Sleepwear Sexy One Piece Babydoll Exotic Nightwear Bodycon $2.99 to $6.99 B09Q37JQZ6 Women's Sexy Swimsuit One Piece High Neck Halter Bikini Floral Stiching See Through Monokini Tummy Control Beachwear $10.99 to $18.99 B01N9I1E62 Woolrich Women's Autumn Ridge Ii Slipper $24.99 B07T3VMGDG Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee $23.99
+
+Available Actions: [click]
+
+Clickables: ['back to search', '< prev', 'next >', 'b09qqp3356', 'b09m63b87v', 'b08q43ljkj', 'b09qcvcyvy', 'b08dxl22jn', 'b09ntccvgx', 'b09plbdcby', 'b09q37jqz6', 'b01n9i1e62', 'b07t3vmgdg']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:04] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/3
+
+Current Webpage Display Text: Back to Search Page 3 (Total results: 50) < Prev Next > B09LVMQ1K6 Women's Warm Fall Winter Tops, Thicken Padded Plus Size Outerwear Drawstring Long Sleeve Pockets Hooded Overcoats S-5XL $71.99 to $79.99 B08HXR3BGR HATOKU 24pcs Artificial Seeded Eucalyptus Leaves Stems Faux Silver Dollar Eucalyptus Plant Branches in Grey Green for Wedding Holiday Homey Greenery Decor $15.99 B09PBPZ24Z myhehthw Women's High Waisted Jeans for Women Distressed Ripped Jeans Slim Fit Butt Lifting Skinny Stretch Jeans Trousers $22.99 to $25.99 B08P8LRFZ4 MTFY Cute Faux Fur Desk Chair for Girls Women, Comfy Fluffy Modern Home Office Chair with Wheels, Elegant Swivel Fuzzy Vanity Chair Makeup Arm Chair for Living Room, Bedroom $95.99 B09SHVH1K7 jsaierl Pajama Pants for Men Soft Long Tall Lounge with Pockets Jogger Yoga Pants Comfort PJs Sleepwear $100.0 B09KWX51GJ Monbix 3 Piece Queen Bed Set All Season Luxury Breathable Microfiber Bedding Collection Cozy Comforter Set Soft Washable Foil Marble Pattern Grey with Shams $49.99 B08HF132PN Flamingo Pink waterbird costume Gift Premium T-Shirt $19.99 B09PJ5ZXGH Lingerie for Women Sexy One Piece Lace Sleepwear Teddy Bodysuit Babydoll Backless Chemise Nightwear $3.99 to $10.99 B09ND8P2QR InterestPrint Deer and Stars Men's Loungewear Pajama Sets - Long Sleeve Tee and Jogger Pant $43.59 B09ND9DP7J InterestPrint Gold Horse Pattern Men's 2-Piece Sleepwear Set, Long Sleeve Shirt with Pants Loungewear $43.59
+
+Available Actions: [click]
+
+Clickables: ['back to search', '< prev', 'next >', 'b09lvmq1k6', 'b08hxr3bgr', 'b09pbpz24z', 'b08p8lrfz4', 'b09shvh1k7', 'b09kwx51gj', 'b08hf132pn', 'b09pj5zxgh', 'b09nd8p2qr', 'b09nd9dp7j']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:05] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/2
+
+Current Webpage Display Text: Back to Search Page 2 (Total results: 50) < Prev Next > B09QQP3356 HAUKLIE Men's Sports Waffle Ribbed Polo Shirts Summer Short Sleeve Cotton Muscle Quarter-Zip Henley T-Shirt Tunics Tops $10.99 B09M63B87V YALFJV Women Long Sleeve Crew Neck Side Button T Shirts Tunic Dress Loose Asymmetric Hem Tunic Pullover to Wear with Leggings $10.71 to $18.34 B08Q43LJKJ Womens Winter Plus Velvet Thick Lamb Velvet Leggings Trousers High-Waisted Leggings Warm Pants $19.43 to $22.31 B09QCVCYVY Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets $6.82 B08DXL22JN Cicy Bell Womens Casual Blazers Open Front Long Sleeve Work Office Jackets Blazer $48.99 B09NTCCVGX Ottoman Footstools Folding Storage Box with Lid, Large Storage Seat Faux Leather Footstool Toy Storage Box, Yellow, 40x40x40cm (Color : Yellow, Size : 40X40X40cm) $149.97 B09PLBDCBY Lingerie for Women Faux Leather Teddy Bodysuit Halter Tops Sleepwear Sexy One Piece Babydoll Exotic Nightwear Bodycon $2.99 to $6.99 B09Q37JQZ6 Women's Sexy Swimsuit One Piece High Neck Halter Bikini Floral Stiching See Through Monokini Tummy Control Beachwear $10.99 to $18.99 B01N9I1E62 Woolrich Women's Autumn Ridge Ii Slipper $24.99 B07T3VMGDG Tuxedo Cat 4th of July Hat Patriotic Gift Adults Kids Raglan Baseball Tee $23.99
+
+Available Actions: [click]
+
+Clickables: ['back to search', '< prev', 'next >', 'b09qqp3356', 'b09m63b87v', 'b08q43ljkj', 'b09qcvcyvy', 'b08dxl22jn', 'b09ntccvgx', 'b09plbdcby', 'b09q37jqz6', 'b01n9i1e62', 'b07t3vmgdg']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+
+--- Historical Experience from Similar States ---
+You have visited this state before. Here are 1 previous experience(s):
+
+Experience 1:
+  Action taken: click[next >]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/3
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'click[next >]'.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:06] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/<session_id>
+
+Current Webpage Display Text: WebShop Search
+
+Available Actions: [search]
+
+
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]', 'click[back to search]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+
+--- Historical Experience from Similar States ---
+You have visited this state before. Here are 3 previous experience(s):
+
+Experience 1:
+  Action taken: search[x-large red women faux fur lined winter warm jacket coat price below 90 dollars]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'search[x-large red women faux fur lined winter warm jacket coat price below 90 dollars]'.
+Experience 2:
+  Action taken: search[x-large red faux fur lined women winter jacket coat under 90 dollars]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'search[x-large red faux fur lined women winter jacket coat under 90 dollars]'.
+Experience 3:
+  Action taken: search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]'.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:08] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/1
+
+Current Webpage Display Text: Back to Search Page 1 (Total results: 50) Next > B09KP78G37 Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat $47.41 to $59.07 B07ZXBGDXF Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket $21.49 to $24.99 B09MSZ4VS8 Goldweather Women Winter Leggings Printed Warm Fleece Lined Yoga Pants Trousers Thermal High Waist Thicken Cashmere Tights (Navy, L) $20.99 B09GLVMLMS Anniou Electric Heated Jacket Adjustable Temp USB Heated Coat Winter Hooded Jacket Men Women $64.99 to $114.99 B09C8YNWWB Clarks Womens Suede Leather Slipper with Gore and Bungee JMH2213 - Warm Plush Faux Fur Lining - Indoor Outdoor House Slippers For Women $44.95 B09S3BN15C Mens Linen Shirt,Men's Striped Shirts Casual Short Sleeve Button Down Shirts Regular Fit Hawaiian Shirts Beach Tees Tops $3.78 to $11.38 B000J3HZXS Laguna Floating Planting Bag, Aquatic Pond Planter $19.99 B07DKGJR74 Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater $20.66 to $29.2 B098XT346Y Fjackets Real Lambskin Sherpa Jacket - Mens Leather Jacket $187.0 to $219.0 B0957XW92M Giantex Faux Fur Vanity Stool Chair, Round Footstool Ottoman with Metal Legs for Living Room, Fluffy Chair with Furry Padded Seat, Makeup Stool for Bedroom, Decorative Furniture Footrest White $52.99
+
+Available Actions: [click]
+
+Clickables: ['back to search', 'next >', 'b09kp78g37', 'b07zxbgdxf', 'b09msz4vs8', 'b09glvmlms', 'b09c8ynwwb', 'b09s3bn15c', 'b000j3hzxs', 'b07dkgjr74', 'b098xt346y', 'b0957xw92m']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]', 'click[back to search]', 'search[women x-large red faux fur lined winter warm jacket coat under 90 dollars]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+
+--- Historical Experience from Similar States ---
+You have visited this state before. Here are 2 previous experience(s):
+
+Experience 1:
+  Action taken: click[b09kp78g37]
+  Result URL: http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{}
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'click[b09kp78g37]'.
+Experience 2:
+  Action taken: click[next >]
+  Result URL: http://127.0.0.1:3000/search_results/<session_id>/<query>/2
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'click[next >]'.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:09] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/item_page/<session_id>/B07ZXBGDXF/<query>/1/{}
+
+Current Webpage Display Text: Back to Search < Prev size small medium large x-large xx-large 3x-large 4x-large 5x-large color gray red black Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket Price: $21.49 to $24.99 Rating: N.A. Description Features Reviews Buy Now
+
+Available Actions: [click]
+
+Clickables: ['back to search', '< prev', 'description', 'features', 'reviews', 'buy now', 'small', 'medium', 'large', 'x-large', 'xx-large', '3x-large', '4x-large', '5x-large', 'gray', 'red', 'black']
+If you think you have meet the requirement, you can click the 'buy now' button to buy the product.You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]', 'click[back to search]', 'search[women x-large red faux fur lined winter warm jacket coat under 90 dollars]', 'click[b07zxbgdxf]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:11] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/item_page/<session_id>/B07ZXBGDXF/<query>/1/{"size": "x-large"}
+
+Current Webpage Display Text: Back to Search < Prev size small medium large x-large xx-large 3x-large 4x-large 5x-large color gray red black Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket Price: $21.49 to $24.99 Rating: N.A. Description Features Reviews Buy Now
+
+Available Actions: [click]
+
+Clickables: ['back to search', '< prev', 'description', 'features', 'reviews', 'buy now', 'small', 'medium', 'large', 'x-large', 'xx-large', '3x-large', '4x-large', '5x-large', 'gray', 'red', 'black']
+If you think you have meet the requirement, you can click the 'buy now' button to buy the product.You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]', 'click[back to search]', 'search[women x-large red faux fur lined winter warm jacket coat under 90 dollars]', 'click[b07zxbgdxf]', 'click[x-large]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+IMPORTANT: CURRENTLY SELECTED OPTIONS
+The following options are already selected on this item page. Do NOT click them again; pick a different option to progress:
+
+click[x-large] (already selected). Choose another option from Clickables.
+
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:12] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/item_page/<session_id>/B07ZXBGDXF/<query>/1/{"size": "x-large", "color": "red"}
+
+Current Webpage Display Text: Back to Search < Prev size small medium large x-large xx-large 3x-large 4x-large 5x-large color gray red black Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket Price: $21.49 to $24.99 Rating: N.A. Description Features Reviews Buy Now
+
+Available Actions: [click]
+
+Clickables: ['back to search', '< prev', 'description', 'features', 'reviews', 'buy now', 'small', 'medium', 'large', 'x-large', 'xx-large', '3x-large', '4x-large', '5x-large', 'gray', 'red', 'black']
+If you think you have meet the requirement, you can click the 'buy now' button to buy the product.You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]', 'click[back to search]', 'search[women x-large red faux fur lined winter warm jacket coat under 90 dollars]', 'click[b07zxbgdxf]', 'click[x-large]', 'click[red]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+IMPORTANT: CURRENTLY SELECTED OPTIONS
+The following options are already selected on this item page. Do NOT click them again; pick a different option to progress:
+
+click[x-large] (already selected). Choose another option from Clickables.
+click[red] (already selected). Choose another option from Clickables.
+
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+
+Action prompt: [2026-04-21_21:29:13] - You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/confirm_purchase/<session_id>
+
+Current Webpage Display Text: Confirm Purchase Please select the correct option to complete purchase: Only one option will complete the purchase with full reward. Wrong choices will result in 0 score. a-0-X b-1-X c-2-X e-3-X f-4-X g-5-X
+
+Available Actions: [click]
+
+Clickables: ['a-0-x', 'b-1-x', 'c-2-x', 'e-3-x', 'f-4-x', 'g-5-x']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[red women x-large faux fur lined winter warm jacket coat under 90 dollars]', 'click[next >]', 'click[next >]', 'click[< prev]', 'click[back to search]', 'search[women x-large red faux fur lined winter warm jacket coat under 90 dollars]', 'click[b07zxbgdxf]', 'click[x-large]', 'click[red]', 'click[buy now]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+
+--- Historical Experience from Similar States ---
+You have visited this state before. Here are 2 previous experience(s):
+
+Experience 1:
+  Action taken: click[a-0-x]
+  Result URL: http://127.0.0.1:3000/done/<session_id>/B09KP78G37/{'color': 'red', 'size': 'x-large'}
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'click[a-0-x]'.
+Experience 2:
+  Action taken: click[b-1-x]
+  Result URL: http://127.0.0.1:3000/done/<session_id>/B09KP78G37/{'size': 'x-large', 'color': 'red'}
+  Result: Score 0.0 (WRONG).
+  This action led to failure. Do NOT repeat 'click[b-1-x]'.
+IMPORTANT: BLACKLISTED ACTIONS
+The following actions have been confirmed to result in a score of 0.0 in this specific state. You MUST NOT select them:
+
+click[a-0-x] (Score: 0.0) Please choose a different action from the remaining Clickables to explore potential success.
+click[b-1-x] (Score: 0.0) Please choose a different action from the remaining Clickables to explore potential success.
+
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"
+

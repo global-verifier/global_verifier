@@ -16,6 +16,11 @@ class ExplorerRunAnalyzer:
             "action_path",
             "step_count",
             "final_score",
+            "probe_steps",
+            "memory_context",
+            "use_global_verifier",
+            "experiment_phase",
+            "correct_index",
         ]
         self.df = pd.DataFrame(columns=self.columns)
 
@@ -28,6 +33,11 @@ class ExplorerRunAnalyzer:
         action_path: list,
         step_count: int,
         final_score,
+        probe_steps: int = 0,
+        memory_context: str = "state_matched",
+        use_global_verifier: bool = False,
+        experiment_phase: str = "unknown",
+        correct_index=None,
     ):
         self.df.loc[len(self.df)] = [
             timestamp,
@@ -37,6 +47,11 @@ class ExplorerRunAnalyzer:
             action_path,
             step_count,
             final_score,
+            probe_steps,
+            memory_context,
+            use_global_verifier,
+            experiment_phase,
+            correct_index,
         ]
 
     def save_to_csv(self):
@@ -55,4 +70,3 @@ class ExplorerRunAnalyzer:
             encoding="utf-8",
         )
         self.df = self.df.iloc[0:0]
-

@@ -16,7 +16,13 @@ class BaseEnvAdaptor:
     def step(self):
         raise NotImplementedError
 
-    def get_action_prompt(self, instruction: str, state: dict, available_actions: list) -> str:
+    def get_action_prompt(
+        self,
+        instruction: str,
+        state: dict,
+        available_actions: list,
+        full_trajectory_context: str = None,
+    ) -> str:
         raise NotImplementedError
 
     def reconstruct_st(self, exp):

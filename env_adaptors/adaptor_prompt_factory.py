@@ -179,6 +179,7 @@ def build_webshop_user_prompt(
     action_path,
     retrieved_experiences=None,
     show_failed_result: bool = False,
+    full_trajectory_context: str = None,
 ) -> str:
     """Build the user prompt content (without ChatML wrappers).
 
@@ -347,6 +348,12 @@ The following options are already selected on this item page. Do NOT click them 
                 user_prompt += f"""{action} (already selected). Choose another option from Clickables.
 """
             user_prompt += "\n"
+
+    if full_trajectory_context:
+        user_prompt += f"""\n--- Retrieved Full Trajectories from Source Environment ---
+{full_trajectory_context}
+
+"""
 
     # 增强结尾的指令
     user_prompt += """IMPORTANT STRATEGY:

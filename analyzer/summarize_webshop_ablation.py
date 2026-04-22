@@ -118,7 +118,22 @@ def compute_metrics(df: pd.DataFrame) -> Dict[str, object]:
     df = df.copy()
     df["final_score"] = pd.to_numeric(df["final_score"], errors="coerce").fillna(0.0)
     df["step_count"] = pd.to_numeric(df["step_count"], errors="coerce").fillna(0.0)
-    df["probe_steps"] = pd.to_numeric(df["probe_steps"], errors="coerce").fillna(0.0)
+    if "normal_env_steps" in df.columns:
+        df["normal_env_steps"] = pd.to_numeric(df["normal_env_steps"], errors="coerce").fillna(df["step_count"])
+    else:
+        df["normal_env_steps"] = df["step_count"]
+    if "verification_env_steps" in df.columns:
+        df["verification_env_steps"] = pd.to_numeric(df["verification_env_steps"], errors="coerce").fillna(0.0)
+    elif "probe_steps" in df.columns:
+        df["verification_env_steps"] = pd.to_numeric(df["probe_steps"], errors="coerce").fillna(0.0)
+    else:
+        df["verification_env_steps"] = 0.0
+    if "total_env_interactions" in df.columns:
+        df["total_env_interactions"] = pd.to_numeric(df["total_env_interactions"], errors="coerce").fillna(
+            df["normal_env_steps"] + df["verification_env_steps"]
+        )
+    else:
+        df["total_env_interactions"] = df["normal_env_steps"] + df["verification_env_steps"]
 
     stale_before_phase = build_stale_option_sets(df)
     drift_df = df[df["experiment_phase"].isin(["drift_i", "drift_ii"])].copy()
@@ -147,9 +162,9 @@ def compute_metrics(df: pd.DataFrame) -> Dict[str, object]:
         "stale_action_reuse_rate": (stale_hits / stale_total) if stale_total > 0 else float("nan"),
         "first_recovery_drift_i": first_success_episode(d1),
         "first_recovery_drift_ii": first_success_episode(d2),
-        "avg_steps": float(df["step_count"].mean()),
-        "total_env_interactions": float(df["step_count"].sum()),
-        "probe_steps": float(df["probe_steps"].sum()),
+        "avg_steps": float(df["normal_env_steps"].mean()),
+        "total_env_interactions": float(df["total_env_interactions"].sum()),
+        "probe_steps": float(df["verification_env_steps"].sum()),
         "episodes_total": int(len(df)),
     }
 
@@ -231,4 +246,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

@@ -256,7 +256,12 @@ Actions:
             return int(matches[0])
 
     # get action prompt
-    def get_action_prompt(self, retrieved_experiences=None, full_trajectory_context=None):
+    def get_action_prompt(
+        self,
+        retrieved_experiences=None,
+        full_trajectory_context=None,
+        verified_override_context=None,
+    ):
         if retrieved_experiences is None:
             retrieved_experiences = []
 

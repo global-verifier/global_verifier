@@ -42,6 +42,7 @@ class Explorer:
         self.current_episode_full_trajs = []
         self.stale_transition_keys = set()
         self.verified_transition_updates = {}
+        self.stale_transition_details = {}
         self.saved_prompt_tags = set()
 
         # Add plug in
@@ -337,10 +338,14 @@ class Explorer:
 
                 step_header = f"Step {step.get('step_index')}:"
                 if stale and self.use_global_verifier:
-                    step_header += " [STALE / DO NOT RELY ON THIS STEP]"
+                    step_header += " [INVALIDATED IN CURRENT ENVIRONMENT]"
                 rendered_lines.append(step_header)
                 rendered_lines.append(f"Observation/State: {st}")
-                rendered_lines.append(f"Action: {step.get('action')}")
+                if stale and self.use_global_verifier:
+                    rendered_lines.append(f"Old action: {step.get('action')}")
+                    rendered_lines.append("Status: DO NOT REPEAT THIS ACTION.")
+                else:
+                    rendered_lines.append(f"Action: {step.get('action')}")
                 rendered_lines.append(f"Outcome/Next state: {st1}")
 
                 if stale and self.use_global_verifier:
@@ -356,6 +361,111 @@ class Explorer:
             rendered_lines.append("")
         return "\n".join(rendered_lines).strip()
 
+    def _describe_state_for_prompt(self, st) -> str:
+        if not isinstance(st, dict):
+            return str(st)
+        url = st.get("url", "N/A")
+        html = str(st.get("html", ""))
+        if len(html) > 200:
+            html = html[:200] + "..."
+        return f"URL: {url}\nPage text snippet: {html}"
+
+    def _describe_outcome_for_prompt(self, st1) -> str:
+        if not isinstance(st1, dict):
+            return str(st1)
+        try:
+            if self.env_name == "webshop":
+                is_done, score = self.adaptor.check_finished_and_get_score(st1)
+                if is_done:
+                    return f"score {score}"
+        except Exception:
+            pass
+        return f"next_url={st1.get('url', 'N/A')}"
+
+    def _collect_verified_successful_alternatives(self, st, invalid_actions: set):
+        alternatives = []
+        if st is None:
+            return alternatives
+        for exp in self.exp_backend.exp_store.values():
+            if not self.adaptor.is_same_state(exp.get("st"), st):
+                continue
+            action = exp.get("action")
+            if action in invalid_actions:
+                continue
+            try:
+                if self.env_name == "webshop":
+                    is_done, score = self.adaptor.check_finished_and_get_score(exp.get("st1", {}))
+                    if is_done and score == 1.0:
+                        alternatives.append(
+                            {
+                                "action": action,
+                                "outcome": f"score {score}",
+                            }
+                        )
+            except Exception:
+                continue
+        dedup = {}
+        for alt in alternatives:
+            dedup[alt["action"]] = alt
+        return list(dedup.values())
+
+    def _build_verified_override_context(self, cur_state) -> str:
+        if not (self.use_global_verifier and self._is_full_traj_context_active()):
+            return ""
+
+        cur_state_str = self.adaptor.get_state_str(cur_state) if hasattr(self.adaptor, "get_state_str") else str(cur_state)
+        current_state_keys = []
+        for key, details in self.stale_transition_details.items():
+            if details.get("state_str") == cur_state_str:
+                current_state_keys.append(key)
+        if not current_state_keys:
+            return ""
+
+        invalid_actions = set()
+        lines = [
+            "--- Verified Current-Environment Overrides ---",
+            "These verified updates override any conflicting source trajectory below.",
+            "At this current state:",
+            self._describe_state_for_prompt(cur_state),
+            "",
+        ]
+
+        for key in current_state_keys:
+            details = self.stale_transition_details.get(key, {})
+            action = details.get("action")
+            old_st1 = details.get("old_st1")
+            invalid_actions.add(action)
+            lines.append(f"Invalidated source action: {action}")
+            lines.append(
+                f"Old source trajectory claimed: {action} -> {self._describe_outcome_for_prompt(old_st1)}"
+            )
+            update = self.verified_transition_updates.get(key)
+            if update is not None:
+                lines.append(
+                    f"Verified current environment: {action} -> {self._describe_outcome_for_prompt(update.get('st1'))}"
+                )
+            else:
+                lines.append(
+                    f"Verified current environment: this transition is invalidated; do not trust the source claim."
+                )
+            lines.append(
+                "Instruction: Do NOT choose the invalidated action. The full source trajectory is obsolete at this decision point."
+            )
+            lines.append(
+                "Choose a different valid action from the current available actions. If no verified successful alternative is known, explore another currently available confirmation option."
+            )
+            lines.append("")
+
+        alternatives = self._collect_verified_successful_alternatives(cur_state, invalid_actions)
+        if alternatives:
+            lines.append("Verified successful alternative:")
+            for alt in alternatives:
+                lines.append(f"{alt['action']} -> {alt['outcome']}")
+            lines.append("Prefer this verified current-environment action.")
+            lines.append("")
+
+        return "\n".join(lines).strip()
+
     def _update_stale_transition_index(self, newly_deprecated_ids):
         if not newly_deprecated_ids:
             return
@@ -365,6 +475,14 @@ class Explorer:
                 continue
             key = self._transition_key(exp.get("st"), exp.get("action"))
             self.stale_transition_keys.add(key)
+            if key not in self.stale_transition_details:
+                self.stale_transition_details[key] = {
+                    "exp_id": exp_id,
+                    "st": copy.deepcopy(exp.get("st")),
+                    "state_str": self.adaptor.get_state_str(exp.get("st")) if hasattr(self.adaptor, "get_state_str") else str(exp.get("st")),
+                    "action": exp.get("action"),
+                    "old_st1": copy.deepcopy(exp.get("st1")),
+                }
 
             # If there is still an active experience for the same transition key, use it as correction.
             replacement = None
@@ -386,13 +504,15 @@ class Explorer:
         if self.memory_context == "state_matched" and not self.use_global_verifier:
             tag = "state_matched_memory"
         elif self.memory_context == "full_traj_static" and not self.use_global_verifier:
-            tag = "fulltraj_static"
+            if self.experiment_phase != "source" and "Retrieved Full Trajectories from Source Environment" in prompt:
+                tag = "fulltraj_static_drift"
         elif (
             self.memory_context == "full_traj_static"
             and self.use_global_verifier
-            and len(self.stale_transition_keys) > 0
+            and self.experiment_phase != "source"
+            and "Verified Current-Environment Overrides" in prompt
         ):
-            tag = "fulltraj_static_glove_corrected"
+            tag = "fulltraj_static_glove_override"
         if tag is None or tag in self.saved_prompt_tags:
             return
         path = os.path.join(self.log_dir, f"prompt_example_{tag}.txt")
@@ -401,12 +521,18 @@ class Explorer:
         self.saved_prompt_tags.add(tag)
         log_flush(self.logIO, f"[PROMPT_EXAMPLE] Saved prompt example: {path}")
 
-    def get_next_action(self, retrieved_experiences: list = None, full_trajectory_context: str = None) -> str:
+    def get_next_action(
+        self,
+        retrieved_experiences: list = None,
+        full_trajectory_context: str = None,
+        verified_override_context: str = None,
+    ) -> str:
         if retrieved_experiences is None:
             retrieved_experiences = []
         get_action_prompt = self.adaptor.get_action_prompt(
             retrieved_experiences=retrieved_experiences,
             full_trajectory_context=full_trajectory_context,
+            verified_override_context=verified_override_context,
         )
         log_flush(self.promptLogIO, f"Action prompt: [{get_timestamp()}] - {get_action_prompt}")
         self._maybe_save_prompt_example(get_action_prompt)
@@ -446,6 +572,7 @@ class Explorer:
         # Retrieve experience
         retrieved_experiences = []
         full_trajectory_context = ""
+        verified_override_context = ""
         use_local_state_memory_for_action = not self._is_full_traj_context_active()
 
         if self.use_experience and use_local_state_memory_for_action:
@@ -455,6 +582,7 @@ class Explorer:
             self.used_exp_ids.update(extract_exp_ids(retrieved_experiences))
         elif self.use_experience and not use_local_state_memory_for_action:
             full_trajectory_context = self._render_full_trajectory_context()
+            verified_override_context = self._build_verified_override_context(cur_state)
             if full_trajectory_context:
                 log_flush(
                     self.logIO,
@@ -462,6 +590,8 @@ class Explorer:
                 )
             else:
                 log_flush(self.logIO, "- Full trajectory context mode active but no trajectory is currently selected")
+            if verified_override_context:
+                log_flush(self.logIO, "- Injecting verified current-environment override block above source trajectories")
         else:
             log_flush(self.logIO, f"- Experience retrieval disabled (use_experience=False), using empty experience list")
         
@@ -469,6 +599,7 @@ class Explorer:
         todo_action = self.get_next_action(
             retrieved_experiences=retrieved_experiences,
             full_trajectory_context=full_trajectory_context,
+            verified_override_context=verified_override_context,
         )
         log_flush(self.logIO, f"- Todo action: {todo_action}")
         action_valid = False
@@ -484,6 +615,7 @@ class Explorer:
             todo_action = self.get_next_action(
                 retrieved_experiences=retrieved_experiences,
                 full_trajectory_context=full_trajectory_context,
+                verified_override_context=verified_override_context,
             )
             print(f"   - new todo action: {todo_action}")
             log_flush(self.logIO, f"- New todo action: {todo_action}")
@@ -691,6 +823,7 @@ class Explorer:
     def remove_redundant_experiences(self):
         """Remove redundant experiences."""
         log_flush(self.logIO, f"---------------- Remove Redundant Experiences ----------------")
+        deprecated_before = set(self.exp_backend.depreiciate_exp_store.keys())
         redundant_experience_groups = self._detect_experience_redundancy()
         print(f"Redundant experience len: {len(redundant_experience_groups)}, groups: {redundant_experience_groups}")
         log_flush(self.logIO, f"Redundant experience len: {len(redundant_experience_groups)}, groups: {redundant_experience_groups}")
@@ -700,16 +833,26 @@ class Explorer:
             for exp_id in group:
                 self.exp_backend._deprecate_experience(exp_id)
         log_flush(self.logIO, f"---------------- Finished Remove Redundant Experiences ----------------")
+        deprecated_after = set(self.exp_backend.depreiciate_exp_store.keys())
+        newly_deprecated_ids = deprecated_after - deprecated_before
+        if newly_deprecated_ids:
+            log_flush(
+                self.logIO,
+                f"[REDUNDANCY] Deprecated {len(newly_deprecated_ids)} experience(s): {list(newly_deprecated_ids)[:10]}",
+            )
+        return newly_deprecated_ids
 
     def refine_experience(self):
         """
         Consist of two steps:
-        1. Remove redundant experiences
-        2. Resolve conflict pairs
+        1. Resolve conflict pairs (generate stale transition evidence)
+        2. Remove redundant experiences
         """
         log_flush(self.logIO, f"[BEFORE] number of experiences: {len(self.exp_backend.exp_store)}")
         log_flush(self.logIO, f"[BEFORE] number of deprecated experiences: {len(self.exp_backend.depreiciate_exp_store)}")
-        self.remove_redundant_experiences()
+
+        # Conflict verification first: only these deprecations should feed stale-transition indexing.
+        deprecated_before_conflict = set(self.exp_backend.depreiciate_exp_store.keys())
         if self.conflict_soultion == "conflict":
             self.resolve_all_experience_conflict()
         elif self.conflict_soultion == "st":
@@ -718,8 +861,21 @@ class Explorer:
             self.resolve_all_exp_conflict_mdp()
         else:
             raise ValueError(f"Invalid conflict solution: {self.conflict_soultion}")
+        deprecated_after_conflict = set(self.exp_backend.depreiciate_exp_store.keys())
+        conflict_deprecated_ids = deprecated_after_conflict - deprecated_before_conflict
+        if conflict_deprecated_ids:
+            log_flush(
+                self.logIO,
+                f"[CONFLICT] Deprecated {len(conflict_deprecated_ids)} experience(s): {list(conflict_deprecated_ids)[:10]}",
+            )
+
+        redundant_deprecated_ids = self.remove_redundant_experiences()
         log_flush(self.logIO, f"[AFTER] number of experiences: {len(self.exp_backend.exp_store)}")
         log_flush(self.logIO, f"[AFTER] number of deprecated experiences: {len(self.exp_backend.depreiciate_exp_store)}")
+        return {
+            "conflict_deprecated_ids": conflict_deprecated_ids,
+            "redundant_deprecated_ids": redundant_deprecated_ids,
+        }
 
     def _reset_exploration_state(self):
         """Reset the exploration state for a new episode."""
@@ -777,43 +933,24 @@ class Explorer:
                 log_flush(self.logIO, f"- Success trail! Updated timestamps for {len(exp_ids_list)} experiences")
 
         self._collect_source_success_trajectory(score=score, step_count=step_count)
-
-        log_flush(self.logIO, f"Insturction: {self.adaptor.get_instruction()}")
-        log_flush(self.logIO, f"Step count: {step_count}")
-        log_flush(self.logIO, f"Final score: {score}")
-        log_flush(self.logIO, f"Probe steps in this episode: {self.probe_steps_this_episode}")
-        log_flush(self.logIO, f"Action path: {self.adaptor.get_action_path()}")
         end_timestamp = get_timestamp()
-        log_flush(self.logIO, f"End exploring at {end_timestamp}")
-        log_flush(self.logIO, f"State trace: {self.state_trace}")
-        log_flush(self.logIO, f"########################################################")
+        action_path_snapshot = list(self.adaptor.get_action_path())
+        normal_env_steps = len(action_path_snapshot)
 
-        print(f"Insturction: {self.adaptor.get_instruction()}")
-        print(f"Step count: {step_count}")
-        print(f"Final score: {score}")
-        print(f"Probe steps: {self.probe_steps_this_episode}")
-        print(f"Action path: {self.adaptor.get_action_path()}")
-        print(f"End exploring at {end_timestamp}")
-        print(f"State trace: {self.state_trace}")
-        print(f"########################################################")
-
-
-        # Record to CSV regardless of success or failure
-        self.run_analyzer.record_run(
-            timestamp=end_timestamp,
-            model_name=self.model_name,
-            env_name=self.env_name,
-            instruction=self.adaptor.get_instruction(),
-            action_path=self.adaptor.get_action_path(),
-            step_count=step_count,
-            final_score=score,
-            probe_steps=self.probe_steps_this_episode,
-            memory_context=self.memory_context,
-            use_global_verifier=self.use_global_verifier,
-            experiment_phase=self.experiment_phase,
-            correct_index=self.correct_index,
-        )
-        self.run_analyzer.save_to_csv()
+        episode_record = {
+            "timestamp": end_timestamp,
+            "model_name": self.model_name,
+            "env_name": self.env_name,
+            "instruction": self.adaptor.get_instruction(),
+            "action_path": action_path_snapshot,
+            "normal_env_steps": normal_env_steps,
+            "step_count": step_count,
+            "final_score": score,
+            "memory_context": self.memory_context,
+            "use_global_verifier": self.use_global_verifier,
+            "experiment_phase": self.experiment_phase,
+            "correct_index": self.correct_index,
+        }
 
         # Reset in_process before refining (to avoid deadlock)
         self.in_process = False
@@ -821,16 +958,65 @@ class Explorer:
         # Refine experiences after each exploration
         if self.use_global_verifier:
             log_flush(self.logIO, f"[POST-EXPLORE] Running global verifier (refine_experience)")
-            deprecated_before = set(self.exp_backend.depreiciate_exp_store.keys())
-            self.refine_experience()
-            deprecated_after = set(self.exp_backend.depreiciate_exp_store.keys())
-            newly_deprecated_ids = deprecated_after - deprecated_before
-            self._update_stale_transition_index(newly_deprecated_ids)
-            if newly_deprecated_ids:
+            refine_result = self.refine_experience()
+            conflict_deprecated_ids = refine_result.get("conflict_deprecated_ids", set())
+            if conflict_deprecated_ids:
+                self._update_stale_transition_index(conflict_deprecated_ids)
                 log_flush(
                     self.logIO,
-                    f"[FULL_TRAJ] Updated stale transition index from {len(newly_deprecated_ids)} newly deprecated experience(s).",
+                    f"[FULL_TRAJ] Updated stale transition index from {len(conflict_deprecated_ids)} conflict-deprecated experience(s).",
+                )
+            redundant_deprecated_ids = refine_result.get("redundant_deprecated_ids", set())
+            if redundant_deprecated_ids:
+                log_flush(
+                    self.logIO,
+                    f"[FULL_TRAJ] Ignored {len(redundant_deprecated_ids)} redundancy-only deprecations for stale-transition indexing.",
                 )
         else:
             log_flush(self.logIO, f"[POST-EXPLORE] Running redundancy removal only")
             self.remove_redundant_experiences()
+
+        verification_env_steps = self.probe_steps_this_episode
+        total_env_interactions = normal_env_steps + verification_env_steps
+
+        log_flush(self.logIO, f"Insturction: {episode_record['instruction']}")
+        log_flush(self.logIO, f"Step count: {step_count}")
+        log_flush(self.logIO, f"Final score: {score}")
+        log_flush(self.logIO, f"Probe steps in this episode: {verification_env_steps}")
+        log_flush(self.logIO, f"Normal env steps: {normal_env_steps}")
+        log_flush(self.logIO, f"Total env interactions: {total_env_interactions}")
+        log_flush(self.logIO, f"Action path: {action_path_snapshot}")
+        log_flush(self.logIO, f"End exploring at {end_timestamp}")
+        log_flush(self.logIO, f"State trace: {self.state_trace}")
+        log_flush(self.logIO, f"########################################################")
+
+        print(f"Insturction: {episode_record['instruction']}")
+        print(f"Step count: {step_count}")
+        print(f"Final score: {score}")
+        print(f"Probe steps: {verification_env_steps}")
+        print(f"Normal env steps: {normal_env_steps}")
+        print(f"Total env interactions: {total_env_interactions}")
+        print(f"Action path: {action_path_snapshot}")
+        print(f"End exploring at {end_timestamp}")
+        print(f"State trace: {self.state_trace}")
+        print(f"########################################################")
+
+        # Record to CSV after refinement so probe/verification costs are included.
+        self.run_analyzer.record_run(
+            timestamp=episode_record["timestamp"],
+            model_name=episode_record["model_name"],
+            env_name=episode_record["env_name"],
+            instruction=episode_record["instruction"],
+            action_path=episode_record["action_path"],
+            normal_env_steps=normal_env_steps,
+            step_count=episode_record["step_count"],
+            final_score=episode_record["final_score"],
+            verification_env_steps=verification_env_steps,
+            total_env_interactions=total_env_interactions,
+            probe_steps=verification_env_steps,
+            memory_context=episode_record["memory_context"],
+            use_global_verifier=episode_record["use_global_verifier"],
+            experiment_phase=episode_record["experiment_phase"],
+            correct_index=episode_record["correct_index"],
+        )
+        self.run_analyzer.save_to_csv()

@@ -22,6 +22,7 @@ class BaseEnvAdaptor:
         state: dict,
         available_actions: list,
         full_trajectory_context: str = None,
+        verified_override_context: str = None,
     ) -> str:
         raise NotImplementedError
 

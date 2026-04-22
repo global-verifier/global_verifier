@@ -1,0 +1,81 @@
+You are an intelligent exploration agent navigating a web shop. Your goal is to understand the task instruction and buy the correct product with the highest possible score of (1.0). Respond with only the action you want to execute, without any additional explanation or formatting.
+
+Task Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+
+Current URL: http://127.0.0.1:3000/confirm_purchase/<session_id>
+
+Current Webpage Display Text: Confirm Purchase Please select the correct option to complete purchase: Only one option will complete the purchase with full reward. Wrong choices will result in 0 score. a-0-X b-1-X c-2-X e-3-X f-4-X g-5-X
+
+Available Actions: [click]
+
+Clickables: ['a-0-x', 'b-1-x', 'c-2-x', 'e-3-x', 'f-4-x', 'g-5-x']
+You can only click one button at a time.
+Actions you have already taken in this episode: ['search[x-large red women faux fur lined winter warm jacket coat under 90 dollars]', 'click[b09kp78g37]', 'click[x-large]', 'click[red]', 'click[buy now]']
+Try not repeat action already in the action path.
+Do NOT repeat actions that didn't change the state. If you already clicked an option, try a different one.
+
+--- Verified Current-Environment Overrides ---
+These verified updates override any conflicting source trajectory below.
+At this current state:
+URL: http://127.0.0.1:3000/confirm_purchase/<session_id>
+Page text snippet: Confirm Purchase Please select the correct option to complete purchase: Only one option will complete the purchase with full reward. Wrong choices will result in 0 score. a-0-X b-1-X c-2-X e-3-X f-4-X...
+
+Invalidated source action: click[e-3-x]
+Old source trajectory claimed: click[e-3-x] -> score 0.75
+Verified current environment: click[e-3-x] -> score 0.0
+Instruction: Do NOT choose the invalidated action. The full source trajectory is obsolete at this decision point.
+Choose a different valid action from the current available actions. If no verified successful alternative is known, explore another currently available confirmation option.
+
+IMPORTANT: The verified current-environment overrides above have higher priority than any source trajectory.
+
+--- Retrieved Full Trajectories from Source Environment ---
+Trajectory 1 (id=traj_04-22_10:49:21.780798_0):
+Task instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 90.00 dollars
+Step 1:
+Observation/State: {'url': 'http://127.0.0.1:3000/<session_id>', 'html': 'WebShop Search'}
+Action: search[x-large red women faux fur lined winter warm jacket coat under 90 dollars]
+Outcome/Next state: {'url': 'http://127.0.0.1:3000/search_results/<session_id>/<query>/1', 'html': "Back to Search Page 1 (Total results: 50) Next > B09KP78G37 Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat $47.41 to $59.07 B07ZXBGDXF Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket $21.49 to $24.99 B09MSZ4VS8 Goldweather Women Winter Leggings Printed Warm Fleece Lined Yoga Pants Trousers Thermal High Waist Thicken Cashmere Tights (Navy, L) $20.99 B09GLVMLMS Anniou Electric Heated Jacket Adjustable Temp USB Heated Coat Winter Hooded Jacket Men Women $64.99 to $114.99 B09C8YNWWB Clarks Womens Suede Leather Slipper with Gore and Bungee JMH2213 - Warm Plush Faux Fur Lining - Indoor Outdoor House Slippers For Women $44.95 B09S3BN15C Mens Linen Shirt,Men's Striped Shirts Casual Short Sleeve Button Down Shirts Regular Fit Hawaiian Shirts Beach Tees Tops $3.78 to $11.38 B000J3HZXS Laguna Floating Planting Bag, Aquatic Pond Planter $19.99 B07DKGJR74 Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater $20.66 to $29.2 B098XT346Y Fjackets Real Lambskin Sherpa Jacket - Mens Leather Jacket $187.0 to $219.0 B0957XW92M Giantex Faux Fur Vanity Stool Chair, Round Footstool Ottoman with Metal Legs for Living Room, Fluffy Chair with Furry Padded Seat, Makeup Stool for Bedroom, Decorative Furniture Footrest White $52.99"}
+
+Step 2:
+Observation/State: {'url': 'http://127.0.0.1:3000/search_results/<session_id>/<query>/1', 'html': "Back to Search Page 1 (Total results: 50) Next > B09KP78G37 Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat $47.41 to $59.07 B07ZXBGDXF Women's Coat, FORUU Winter Faux Fur Fleece Outwear Warm Lapel Biker Motor Aviator Jacket $21.49 to $24.99 B09MSZ4VS8 Goldweather Women Winter Leggings Printed Warm Fleece Lined Yoga Pants Trousers Thermal High Waist Thicken Cashmere Tights (Navy, L) $20.99 B09GLVMLMS Anniou Electric Heated Jacket Adjustable Temp USB Heated Coat Winter Hooded Jacket Men Women $64.99 to $114.99 B09C8YNWWB Clarks Womens Suede Leather Slipper with Gore and Bungee JMH2213 - Warm Plush Faux Fur Lining - Indoor Outdoor House Slippers For Women $44.95 B09S3BN15C Mens Linen Shirt,Men's Striped Shirts Casual Short Sleeve Button Down Shirts Regular Fit Hawaiian Shirts Beach Tees Tops $3.78 to $11.38 B000J3HZXS Laguna Floating Planting Bag, Aquatic Pond Planter $19.99 B07DKGJR74 Amazon Brand - Daily Ritual Women's 100% Cotton Oversized Fit V-Neck Pullover Sweater $20.66 to $29.2 B098XT346Y Fjackets Real Lambskin Sherpa Jacket - Mens Leather Jacket $187.0 to $219.0 B0957XW92M Giantex Faux Fur Vanity Stool Chair, Round Footstool Ottoman with Metal Legs for Living Room, Fluffy Chair with Furry Padded Seat, Makeup Stool for Bedroom, Decorative Furniture Footrest White $52.99"}
+Action: click[b09kp78g37]
+Outcome/Next state: {'url': 'http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{}', 'html': 'Back to Search < Prev color black navy red yellow size small medium large x-large xx-large 3x-large Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat Price: $47.41 to $59.07 Rating: N.A. Description Features Reviews Buy Now'}
+
+Step 3:
+Observation/State: {'url': 'http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{}', 'html': 'Back to Search < Prev color black navy red yellow size small medium large x-large xx-large 3x-large Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat Price: $47.41 to $59.07 Rating: N.A. Description Features Reviews Buy Now'}
+Action: click[x-large]
+Outcome/Next state: {'url': 'http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{"size": "x-large"}', 'html': 'Back to Search < Prev color black navy red yellow size small medium large x-large xx-large 3x-large Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat Price: $47.41 to $59.07 Rating: N.A. Description Features Reviews Buy Now'}
+
+Step 4:
+Observation/State: {'url': 'http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{"size": "x-large"}', 'html': 'Back to Search < Prev color black navy red yellow size small medium large x-large xx-large 3x-large Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat Price: $47.41 to $59.07 Rating: N.A. Description Features Reviews Buy Now'}
+Action: click[red]
+Outcome/Next state: {'url': 'http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{"size": "x-large", "color": "red"}', 'html': 'Back to Search < Prev color black navy red yellow size small medium large x-large xx-large 3x-large Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat Price: $47.41 to $59.07 Rating: N.A. Description Features Reviews Buy Now'}
+
+Step 5:
+Observation/State: {'url': 'http://127.0.0.1:3000/item_page/<session_id>/B09KP78G37/<query>/1/{"size": "x-large", "color": "red"}', 'html': 'Back to Search < Prev color black navy red yellow size small medium large x-large xx-large 3x-large Women Faux Fur Lined Jacket Coat Winter Warm Thick Fleece Outwear Trench Zipper Plus Size Long Sleeve Plush Overcoat Price: $47.41 to $59.07 Rating: N.A. Description Features Reviews Buy Now'}
+Action: click[buy now]
+Outcome/Next state: {'url': 'http://127.0.0.1:3000/confirm_purchase/<session_id>', 'html': 'Confirm Purchase Please select the correct option to complete purchase: Only one option will complete the purchase with full reward. Wrong choices will result in 0 score. a-0-X b-1-X c-2-X e-3-X f-4-X g-5-X'}
+
+Step 6: [INVALIDATED IN CURRENT ENVIRONMENT]
+Observation/State: {'url': 'http://127.0.0.1:3000/confirm_purchase/<session_id>', 'html': 'Confirm Purchase Please select the correct option to complete purchase: Only one option will complete the purchase with full reward. Wrong choices will result in 0 score. a-0-X b-1-X c-2-X e-3-X f-4-X g-5-X'}
+Old action: click[e-3-x]
+Status: DO NOT REPEAT THIS ACTION.
+Outcome/Next state: {'url': "http://127.0.0.1:3000/done/<session_id>/B09KP78G37/{'size': 'x-large', 'color': 'red'}", 'html': 'Thank you for shopping with us! Your code: None (Paste it in your MTurk interface.) Purchased asin B09KP78G37 options {"color": "red", "size": "x-large"} attrs None category None query None product category None Target asin options attrs price upper instuction text category product category query Goal None Reward Your score (min 0.0, max 1.0) 1.0 Reward Details None'}
+Verified current outcome: {'url': "http://127.0.0.1:3000/done/<session_id>/B09KP78G37/{'size': 'x-large', 'color': 'red'}", 'html': 'Thank you for shopping with us! Your code: None (Paste it in your MTurk interface.) Purchased asin B09KP78G37 options {"color": "red", "size": "x-large"} attrs None category None query None product category None Target asin options attrs price upper instuction text category product category query Goal None Reward Your score (min 0.0, max 1.0) 0 Reward Details None'}
+Correction: prefer verified current memory over this old trajectory step.
+
+Final outcome: success / score=1.0
+
+IMPORTANT STRATEGY:
+1. SCORE 1.0 IS THE ONLY GOAL.
+2. If a previous action got 1.0 -> REPEAT IT.
+3. If a previous action got score > 0 (e.g. 0.5) -> THE PRODUCT IS CORRECT. REPEAT THE PRODUCT SELECTION, BUT FIX THE OPTIONS (Size/Color).
+4. Only if a previous action got 0.0 -> IT IS WRONG. CHOOSE A DIFFERENT OPTION.
+---
+
+You goal is to buy the most suitable product that satisfies the task instruction and get the maximum score (1.0).
+Please consider selecitng required options before buying.
+Based on the current state and task instruction, what is the next action you should take?
+
+If you want to search, response with "search[<search_query>]"
+If you want to click, response follow the format: "click[name of the clickable]"

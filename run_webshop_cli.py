@@ -114,6 +114,12 @@ def build_argparser() -> argparse.ArgumentParser:
         default=True,
         help="Whether to save representative prompt examples for ablation reporting.",
     )
+    p.add_argument(
+        "--enable-path-conflict-probe",
+        type=str2bool,
+        default=False,
+        help="Enable path-level active probe when identical action_path has divergent outcomes.",
+    )
     return p
 
 
@@ -142,6 +148,7 @@ def main() -> int:
     cur_name = (
         f"log_{env_name}_{args.model_name}_{args.memory_env}_"
         f"{args.memory_context}_k{args.num_full_trajs}_{args.use_memory}_{args.use_global_verifier}"
+        f"_pcp{args.enable_path_conflict_probe}"
     )
     run_root = os.path.join(args.output_root, cur_name)
     log_dir = os.path.join(run_root, "log")
@@ -176,6 +183,7 @@ def main() -> int:
         fixed_full_traj_per_episode=args.fixed_full_traj_per_episode,
         save_prompt_examples=args.save_prompt_examples,
         experiment_phase="source",
+        enable_path_conflict_probe=args.enable_path_conflict_probe,
     )
 
     for idx, correct_index in enumerate(correct_indices):
@@ -213,6 +221,7 @@ def main() -> int:
             fixed_full_traj_per_episode=args.fixed_full_traj_per_episode,
             save_prompt_examples=args.save_prompt_examples,
             experiment_phase=phase,
+            enable_path_conflict_probe=args.enable_path_conflict_probe,
         )
 
         for i in range(args.episodes):

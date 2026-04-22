@@ -37,6 +37,7 @@ class Explorer:
         fixed_full_traj_per_episode: bool = None,
         save_prompt_examples: bool = None,
         experiment_phase: str = None,
+        enable_path_conflict_probe: bool = None,
         ):
         self.source_success_trajectories = []
         self.current_episode_full_trajs = []
@@ -74,6 +75,7 @@ class Explorer:
             fixed_full_traj_per_episode=fixed_full_traj_per_episode,
             save_prompt_examples=save_prompt_examples,
             experiment_phase=experiment_phase,
+            enable_path_conflict_probe=enable_path_conflict_probe,
         )
 
     def init_after_model(
@@ -102,6 +104,7 @@ class Explorer:
         fixed_full_traj_per_episode=None,
         save_prompt_examples=None,
         experiment_phase=None,
+        enable_path_conflict_probe=None,
     ):
         """
         Finish initialization steps that do not require reloading the explorer_model.
@@ -193,6 +196,15 @@ class Explorer:
             if experiment_phase is not None
             else getattr(self, "experiment_phase", "unknown")
         )
+        self.enable_path_conflict_probe = (
+            enable_path_conflict_probe
+            if enable_path_conflict_probe is not None
+            else getattr(
+                self,
+                "enable_path_conflict_probe",
+                explorer_settings.get("enable_path_conflict_probe", False),
+            )
+        )
         assert use_memory is not None, "use_memory must be provided"
         if use_memory:
             self.use_experience = True
@@ -256,6 +268,92 @@ class Explorer:
     def _is_full_traj_context_active(self) -> bool:
         # Source phase is used to collect source trajectories; drift phases consume fixed trajectories.
         return self.memory_context == "full_traj_static" and self.experiment_phase != "source"
+
+    def _is_path_conflict_probe_active(self) -> bool:
+        return (
+            self.use_global_verifier
+            and self._is_full_traj_context_active()
+            and bool(self.enable_path_conflict_probe)
+        )
+
+    def _outcome_signature(self, st1):
+        if st1 is None:
+            return "none"
+        try:
+            if self.env_name == "webshop":
+                is_done, score = self.adaptor.check_finished_and_get_score(st1)
+                if is_done:
+                    return f"done_score={score}"
+        except Exception:
+            pass
+        if hasattr(self.adaptor, "get_state_str"):
+            return self.adaptor.get_state_str(st1)
+        return str(st1)
+
+    def _detect_path_conflict_groups(self):
+        """
+        Detect groups where the exact same action_path has divergent outcomes.
+        Returns list[dict]:
+          - action_path: list[str]
+          - exp_ids: list[str]
+          - outcomes: list[str]
+        """
+        path_groups = {}
+        for exp_id, exp in self.exp_backend.exp_store.items():
+            action_path = tuple(exp.get("action_path", []))
+            if not action_path:
+                continue
+            path_groups.setdefault(action_path, []).append(exp_id)
+
+        conflict_groups = []
+        for path_tuple, exp_ids in path_groups.items():
+            if len(exp_ids) < 2:
+                continue
+            outcome_signatures = []
+            for exp_id in exp_ids:
+                exp = self.exp_backend.exp_store.get(exp_id)
+                if exp is None:
+                    continue
+                outcome_signatures.append(self._outcome_signature(exp.get("st1")))
+            unique_outcomes = sorted(set(outcome_signatures))
+            if len(unique_outcomes) <= 1:
+                continue
+            conflict_groups.append(
+                {
+                    "action_path": list(path_tuple),
+                    "exp_ids": list(exp_ids),
+                    "outcomes": unique_outcomes,
+                }
+            )
+        return conflict_groups
+
+    def resolve_all_path_conflict(self):
+        """
+        For same action_path but different outcomes, actively probe each candidate
+        and deprecate obsolete experiences.
+        """
+        log_flush(self.logIO, "---------------- Resolve Path-Level Conflict ----------------")
+        conflict_groups = self._detect_path_conflict_groups()
+        log_flush(
+            self.logIO,
+            f"[PATH_CONFLICT] group_count={len(conflict_groups)}",
+        )
+        for idx, group in enumerate(conflict_groups, 1):
+            action_path = group.get("action_path", [])
+            exp_ids = group.get("exp_ids", [])
+            outcomes = group.get("outcomes", [])
+            log_flush(
+                self.logIO,
+                (
+                    f"[PATH_CONFLICT] {idx}/{len(conflict_groups)} "
+                    f"path_len={len(action_path)} "
+                    f"candidate_exps={len(exp_ids)} "
+                    f"outcomes={outcomes}"
+                ),
+            )
+            for exp_id in exp_ids:
+                self.remove_false_exp(exp_id)
+        log_flush(self.logIO, "---------------- Finished Resolve Path-Level Conflict ----------------")
 
     def _collect_source_success_trajectory(self, score, step_count):
         if self.env_name != "webshop":
@@ -861,6 +959,10 @@ class Explorer:
             self.resolve_all_exp_conflict_mdp()
         else:
             raise ValueError(f"Invalid conflict solution: {self.conflict_soultion}")
+
+        if self._is_path_conflict_probe_active():
+            self.resolve_all_path_conflict()
+
         deprecated_after_conflict = set(self.exp_backend.depreiciate_exp_store.keys())
         conflict_deprecated_ids = deprecated_after_conflict - deprecated_before_conflict
         if conflict_deprecated_ids:
@@ -868,6 +970,8 @@ class Explorer:
                 self.logIO,
                 f"[CONFLICT] Deprecated {len(conflict_deprecated_ids)} experience(s): {list(conflict_deprecated_ids)[:10]}",
             )
+        elif self._is_path_conflict_probe_active():
+            log_flush(self.logIO, "[PATH_CONFLICT] No newly deprecated obsolete experiences detected.")
 
         redundant_deprecated_ids = self.remove_redundant_experiences()
         log_flush(self.logIO, f"[AFTER] number of experiences: {len(self.exp_backend.exp_store)}")
@@ -950,6 +1054,7 @@ class Explorer:
             "use_global_verifier": self.use_global_verifier,
             "experiment_phase": self.experiment_phase,
             "correct_index": self.correct_index,
+            "enable_path_conflict_probe": self.enable_path_conflict_probe,
         }
 
         # Reset in_process before refining (to avoid deadlock)
@@ -1018,5 +1123,6 @@ class Explorer:
             use_global_verifier=episode_record["use_global_verifier"],
             experiment_phase=episode_record["experiment_phase"],
             correct_index=episode_record["correct_index"],
+            enable_path_conflict_probe=episode_record["enable_path_conflict_probe"],
         )
         self.run_analyzer.save_to_csv()

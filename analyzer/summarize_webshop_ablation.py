@@ -28,10 +28,11 @@ CONFIRM_OPTION_MAP = {
     5: "g-5-x",
 }
 METHOD_NAME_MAP = {
-    ("state_matched", False): "StateMatched-Memory",
-    ("full_traj_static", False): "FullTraj-Static",
-    ("state_matched", True): "StateMatched + GLOVE",
-    ("full_traj_static", True): "FullTraj-Static + GLOVE",
+    ("state_matched", False, False): "StateMatched-Memory",
+    ("full_traj_static", False, False): "FullTraj-Static",
+    ("state_matched", True, False): "StateMatched + GLOVE",
+    ("full_traj_static", True, False): "FullTraj-Static + GLOVE",
+    ("full_traj_static", True, True): "FullTraj-Static + GLOVE + PathProbe",
 }
 
 
@@ -178,7 +179,11 @@ def load_condition_tables(run_root: str) -> Dict[str, pd.DataFrame]:
             continue
         memory_context = str(df["memory_context"].iloc[0]).strip()
         use_gv = normalize_bool(df["use_global_verifier"].iloc[0])
-        method = METHOD_NAME_MAP.get((memory_context, use_gv))
+        if "enable_path_conflict_probe" in df.columns:
+            path_probe = normalize_bool(df["enable_path_conflict_probe"].iloc[0])
+        else:
+            path_probe = False
+        method = METHOD_NAME_MAP.get((memory_context, use_gv, path_probe))
         if method is None:
             continue
         out[method] = df
@@ -211,6 +216,7 @@ def main():
         "FullTraj-Static",
         "StateMatched + GLOVE",
         "FullTraj-Static + GLOVE",
+        "FullTraj-Static + GLOVE + PathProbe",
     ]
     for method in method_order:
         df = tables.get(method)

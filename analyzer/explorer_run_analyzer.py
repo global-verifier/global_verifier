@@ -22,6 +22,7 @@ class ExplorerRunAnalyzer:
             "probe_steps",
             "memory_context",
             "use_global_verifier",
+            "enable_path_conflict_probe",
             "experiment_phase",
             "correct_index",
         ]
@@ -42,6 +43,7 @@ class ExplorerRunAnalyzer:
         probe_steps: int = 0,
         memory_context: str = "state_matched",
         use_global_verifier: bool = False,
+        enable_path_conflict_probe: bool = False,
         experiment_phase: str = "unknown",
         correct_index=None,
     ):
@@ -59,6 +61,7 @@ class ExplorerRunAnalyzer:
             probe_steps,
             memory_context,
             use_global_verifier,
+            enable_path_conflict_probe,
             experiment_phase,
             correct_index,
         ]

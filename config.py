@@ -14,6 +14,7 @@ explorer_settings = {
     "num_full_trajs": 1,
     "fixed_full_traj_per_episode": True,
     "save_prompt_examples": True,
+    "enable_path_conflict_probe": False,
     # Plug-in settings
     "model_name": "llama3.1",
     "env_name": "frozenlake",  # Change env

@@ -290,10 +290,22 @@ class Explorer:
             return self.adaptor.get_state_str(st1)
         return str(st1)
 
+    def _normalize_action_for_path_signature(self, action) -> str:
+        action_str = str(action).strip().lower()
+        if self.env_name == "webshop" and action_str.startswith("search[") and action_str.endswith("]"):
+            return "search[<query>]"
+        return action_str
+
+    def _build_path_signature(self, action_path):
+        if not action_path:
+            return tuple()
+        return tuple(self._normalize_action_for_path_signature(a) for a in action_path)
+
     def _detect_path_conflict_groups(self):
         """
-        Detect groups where the exact same action_path has divergent outcomes.
+        Detect groups where the normalized action_path signature has divergent outcomes.
         Returns list[dict]:
+          - path_signature: list[str]
           - action_path: list[str]
           - exp_ids: list[str]
           - outcomes: list[str]
@@ -303,10 +315,11 @@ class Explorer:
             action_path = tuple(exp.get("action_path", []))
             if not action_path:
                 continue
-            path_groups.setdefault(action_path, []).append(exp_id)
+            path_signature = self._build_path_signature(action_path)
+            path_groups.setdefault(path_signature, []).append(exp_id)
 
         conflict_groups = []
-        for path_tuple, exp_ids in path_groups.items():
+        for path_signature, exp_ids in path_groups.items():
             if len(exp_ids) < 2:
                 continue
             outcome_signatures = []
@@ -318,9 +331,14 @@ class Explorer:
             unique_outcomes = sorted(set(outcome_signatures))
             if len(unique_outcomes) <= 1:
                 continue
+            sample_path = []
+            sample_exp = self.exp_backend.exp_store.get(exp_ids[0])
+            if sample_exp is not None:
+                sample_path = list(sample_exp.get("action_path", []))
             conflict_groups.append(
                 {
-                    "action_path": list(path_tuple),
+                    "path_signature": list(path_signature),
+                    "action_path": sample_path,
                     "exp_ids": list(exp_ids),
                     "outcomes": unique_outcomes,
                 }
@@ -340,6 +358,7 @@ class Explorer:
         )
         for idx, group in enumerate(conflict_groups, 1):
             action_path = group.get("action_path", [])
+            path_signature = group.get("path_signature", [])
             exp_ids = group.get("exp_ids", [])
             outcomes = group.get("outcomes", [])
             log_flush(
@@ -348,7 +367,8 @@ class Explorer:
                     f"[PATH_CONFLICT] {idx}/{len(conflict_groups)} "
                     f"path_len={len(action_path)} "
                     f"candidate_exps={len(exp_ids)} "
-                    f"outcomes={outcomes}"
+                    f"outcomes={outcomes} "
+                    f"signature={path_signature}"
                 ),
             )
             for exp_id in exp_ids:
@@ -488,7 +508,8 @@ class Explorer:
             if not self.adaptor.is_same_state(exp.get("st"), st):
                 continue
             action = exp.get("action")
-            if action in invalid_actions:
+            action_norm = str(action).strip().lower()
+            if action_norm in invalid_actions:
                 continue
             try:
                 if self.env_name == "webshop":
@@ -532,7 +553,7 @@ class Explorer:
             details = self.stale_transition_details.get(key, {})
             action = details.get("action")
             old_st1 = details.get("old_st1")
-            invalid_actions.add(action)
+            invalid_actions.add(str(action).strip().lower())
             lines.append(f"Invalidated source action: {action}")
             lines.append(
                 f"Old source trajectory claimed: {action} -> {self._describe_outcome_for_prompt(old_st1)}"
@@ -561,6 +582,35 @@ class Explorer:
                 lines.append(f"{alt['action']} -> {alt['outcome']}")
             lines.append("Prefer this verified current-environment action.")
             lines.append("")
+        else:
+            cur_url = str(cur_state.get("url", "")) if isinstance(cur_state, dict) else ""
+            if "confirm_purchase" in cur_url:
+                try:
+                    action_status = self.adaptor.get_available_actions()
+                    clickables = action_status.get("clickables", []) if isinstance(action_status, dict) else []
+                except Exception:
+                    clickables = []
+                available_click_actions = [
+                    f"click[{str(c).strip().lower()}]"
+                    for c in clickables
+                ]
+                tried_actions = {
+                    str(a).strip().lower()
+                    for a in self.adaptor.get_action_path()
+                }
+                candidate_actions = [
+                    a
+                    for a in available_click_actions
+                    if a not in invalid_actions and a not in tried_actions
+                ]
+                if candidate_actions:
+                    lines.append("No verified successful alternative is known yet for this confirm page.")
+                    lines.append("Priority strategy at this state:")
+                    lines.append("1) NEVER choose invalidated actions above.")
+                    lines.append("2) Explore one untried currently available option from the list below.")
+                    lines.append(f"Untried candidates now: {candidate_actions}")
+                    lines.append("3) After observing outcome, update memory and continue with verified evidence.")
+                    lines.append("")
 
         return "\n".join(lines).strip()
 
